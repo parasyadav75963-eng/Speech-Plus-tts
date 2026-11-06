@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#121212"
+    android:padding="16dp">
+
+    <!-- Header Section -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp">
+        
+        <ImageButton 
+            android:id="@+id/btnBackFromUtility" 
+            android:layout_width="48dp" 
+            android:layout_height="48dp" 
+            android:src="@android:drawable/ic_menu_revert" 
+            android:tint="#FFFFFF" 
+            android:background="?attr/selectableItemBackground" 
+            android:layout_alignParentStart="true"
+            android:contentDescription="Back to Home"/>
+            
+        <TextView 
+            android:layout_width="wrap_content" 
+            android:layout_height="wrap_content" 
+            android:text="Utility Toolbox" 
+            android:textColor="#FFCA28" 
+            android:textSize="20sp" 
+            android:textStyle="bold" 
+            android:layout_centerVertical="true" 
+            android:layout_toEndOf="@id/btnBackFromUtility" 
+            android:layout_marginStart="16dp"/>
+    </RelativeLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- 1. Call Announcer Section -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Call Announcer"
+                android:textColor="#82B1FF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
+
+            <CheckBox
+                android:id="@+id/chkCallAnnouncer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Enable Call Announcer"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- 2. Battery Announcer Section -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Battery Announcer &amp; Alerts"
+                android:textColor="#82B1FF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
+
+            <CheckBox
+                android:id="@+id/chkBatteryAnnouncer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Enable Battery Announcer"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Percentage Interval Alert:"
+                android:textColor="#B0BEC5"
+                android:textSize="13sp"
+                android:layout_marginStart="24dp"/>
+
+            <Spinner
+                android:id="@+id/spinnerBatteryInterval"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginBottom="12dp"
+                android:backgroundTint="#FFFFFF"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Time/Duration Interval Alert:"
+                android:textColor="#B0BEC5"
+                android:textSize="13sp"
+                android:layout_marginStart="24dp"/>
+
+            <Spinner
+                android:id="@+id/spinnerTimeInterval"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginBottom="16dp"
+                android:backgroundTint="#FFFFFF"/>
+
+            <!-- 3. Time Format Section -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Time Format"
+                android:textColor="#82B1FF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
+
+            <Spinner
+                android:id="@+id/spinnerTimeFormat"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="24dp"
+                android:backgroundTint="#FFFFFF"/>
+
+            <!-- Quick Actions -->
+            <Button
+                android:id="@+id/btnTestAnnouncer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TEST ANNOUNCER AUDIO"
+                android:backgroundTint="#FFCA28"
+                android:textColor="#121212"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp"/>
+
+            <Button
+                android:id="@+id/btnSaveUtility"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="SAVE SETTINGS"
+                android:backgroundTint="#00E676"
+                android:textColor="#121212"
+                android:textStyle="bold"
+                android:layout_marginBottom="24dp"/>
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

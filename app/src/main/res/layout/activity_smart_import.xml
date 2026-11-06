@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#121212"
+    android:padding="16dp">
+
+    <!-- Header Section -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="20dp">
+        
+        <ImageButton 
+            android:id="@+id/btnBackFromImport" 
+            android:layout_width="48dp" 
+            android:layout_height="48dp" 
+            android:src="@android:drawable/ic_menu_revert" 
+            android:tint="#FFFFFF" 
+            android:background="?attr/selectableItemBackground" 
+            android:layout_alignParentStart="true"
+            android:contentDescription="Back to Dashboard"/>
+            
+        <TextView 
+            android:layout_width="wrap_content" 
+            android:layout_height="wrap_content" 
+            android:text="Import &amp; Paste Text" 
+            android:textColor="#00E676" 
+            android:textSize="20sp" 
+            android:textStyle="bold" 
+            android:layout_centerVertical="true" 
+            android:layout_toEndOf="@id/btnBackFromImport" 
+            android:layout_marginStart="16dp"/>
+    </RelativeLayout>
+
+    <!-- Quick Actions Row (Paste & Select File) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="16dp">
+        
+        <Button
+            android:id="@+id/btnPasteClipboard"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="55dp"
+            android:text="DIRECT PASTE"
+            android:backgroundTint="#FFCA28"
+            android:textColor="#121212"
+            android:textStyle="bold"
+            android:layout_marginEnd="8dp"/>
+
+        <Button
+            android:id="@+id/btnSelectFile"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="55dp"
+            android:text="SELECT FILE"
+            android:backgroundTint="#82B1FF"
+            android:textColor="#121212"
+            android:textStyle="bold"/>
+    </LinearLayout>
+
+    <!-- Large Text Input / Display Area -->
+    <EditText
+        android:id="@+id/etImportText"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#1E1E1E"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#757575"
+        android:hint="Type, paste, or select a file to extract text here..."
+        android:gravity="top|start"
+        android:padding="12dp"
+        android:textSize="16sp"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Continue / Read Action Button -->
+    <Button
+        android:id="@+id/btnContinueRead"
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:text="CONTINUE TO READ"
+        android:backgroundTint="#00E676"
+        android:textColor="#121212"
+        android:textSize="16sp"
+        android:textStyle="bold"/>
+
+</LinearLayout>

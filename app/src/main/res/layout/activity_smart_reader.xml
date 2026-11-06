@@ -3,43 +3,88 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
-    android:background="#121212">
+    android:background="#121212"
+    android:padding="16dp">
 
-    <!-- Top Bar: Back Button & Bookmarks -->
-    <LinearLayout 
-        android:layout_width="match_parent" 
-        android:layout_height="wrap_content" 
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
+    <!-- Header Section -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp">
         
-        <Button android:id="@+id/btnBack" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Back" android:contentDescription="Go Back to Main Screen"/>
-        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Smart Reader" android:textSize="20sp" android:textColor="#FFFFFF" android:gravity="center" android:textStyle="bold"/>
-        <Button android:id="@+id/btnBookmarks" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Bookmarks" android:contentDescription="Open Saved Bookmarks" />
-    </LinearLayout>
+        <ImageButton 
+            android:id="@+id/btnBackFromSmartReader" 
+            android:layout_width="48dp" 
+            android:layout_height="48dp" 
+            android:src="@android:drawable/ic_menu_revert" 
+            android:tint="#FFFFFF" 
+            android:background="?attr/selectableItemBackground" 
+            android:layout_alignParentStart="true"
+            android:contentDescription="Back to Home"/>
+            
+        <TextView 
+            android:layout_width="wrap_content" 
+            android:layout_height="wrap_content" 
+            android:text="Smart Reader Dashboard" 
+            android:textColor="#00E676" 
+            android:textSize="20sp" 
+            android:textStyle="bold" 
+            android:layout_centerVertical="true" 
+            android:layout_toEndOf="@id/btnBackFromSmartReader" 
+            android:layout_marginStart="16dp"/>
+    </RelativeLayout>
 
-    <!-- Reading Area / Status -->
-    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="16dp" android:layout_marginBottom="16dp">
-        <TextView android:id="@+id/tvReaderStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Select a PDF or Image to start reading..." android:textColor="#CCCCCC" android:textSize="18sp"/>
-    </ScrollView>
+    <!-- New Read Action Button -->
+    <Button
+        android:id="@+id/btnReadNew"
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:text="READ NEW (TEXT OR FILE)"
+        android:backgroundTint="#00E676"
+        android:textColor="#121212"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="24dp"/>
 
-    <Button android:id="@+id/btnSelectDoc" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="SELECT DOCUMENT (PDF / IMAGE)" android:layout_marginBottom="16dp" android:backgroundTint="#6200EE" android:textColor="#FFFFFF"/>
+    <!-- Recent History Section -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Recent History (Last 7 Days)"
+        android:textColor="#82B1FF"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="12dp"/>
 
-    <!-- NEW: Page Navigation Controls -->
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:layout_marginBottom="8dp">
-        <Button android:id="@+id/btnPrevPage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Prev Page" android:contentDescription="Go to Previous Page" android:layout_marginEnd="16dp" android:backgroundTint="#03DAC5" android:textColor="#000000"/>
-        <TextView android:id="@+id/tvPageNumber" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Page: 1" android:textColor="#FFFFFF" android:textStyle="bold" android:layout_marginEnd="16dp"/>
-        <Button android:id="@+id/btnNextPage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Next Page" android:contentDescription="Go to Next Page" android:backgroundTint="#03DAC5" android:textColor="#000000"/>
-    </LinearLayout>
+    <!-- ListView for Recent Files -->
+    <ListView
+        android:id="@+id/listRecentHistory"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#1E1E1E"
+        android:divider="#333333"
+        android:dividerHeight="1dp"
+        android:layout_marginBottom="24dp"/>
 
-    <!-- Playback Controls -->
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:layout_marginBottom="16dp">
-        <Button android:id="@+id/btnRewind" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-10s" android:contentDescription="Rewind 10 seconds" android:layout_marginEnd="8dp"/>
-        <Button android:id="@+id/btnPlay" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Play" android:contentDescription="Play Document" android:layout_marginEnd="8dp"/>
-        <Button android:id="@+id/btnPause" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pause" android:contentDescription="Pause Document" android:layout_marginEnd="8dp"/>
-        <Button android:id="@+id/btnForward" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="+10s" android:contentDescription="Fast forward 10 seconds" />
-    </LinearLayout>
+    <!-- Bookmarks Library Section -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Bookmarks Library"
+        android:textColor="#82B1FF"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="12dp"/>
 
-    <Button android:id="@+id/btnShare" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="SHARE / EXPORT FORMAT" android:contentDescription="Share document as Text, Audio or PDF" android:backgroundTint="#455A64" android:textColor="#FFFFFF"/>
+    <!-- ListView for Bookmarks -->
+    <ListView
+        android:id="@+id/listBookmarks"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#1E1E1E"
+        android:divider="#333333"
+        android:dividerHeight="1dp"/>
 
 </LinearLayout>

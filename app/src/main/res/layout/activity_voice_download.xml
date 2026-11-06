@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#121212">
+
+    <!-- Header Section -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        android:background="#1E1E1E">
+        
+        <ImageButton 
+            android:id="@+id/btnBackToLangs" 
+            android:layout_width="48dp" 
+            android:layout_height="48dp" 
+            android:src="@android:drawable/ic_menu_revert" 
+            android:tint="#FFFFFF" 
+            android:background="?attr/selectableItemBackground" 
+            android:layout_alignParentStart="true"
+            android:contentDescription="Back to Languages"/>
+            
+        <TextView 
+            android:id="@+id/tvLanguageTitle"
+            android:layout_width="wrap_content" 
+            android:layout_height="wrap_content" 
+            android:text="Select Voice" 
+            android:textColor="#00E676" 
+            android:textSize="20sp" 
+            android:textStyle="bold" 
+            android:layout_centerVertical="true" 
+            android:layout_toEndOf="@id/btnBackToLangs" 
+            android:layout_marginStart="16dp"/>
+    </RelativeLayout>
+
+    <ListView
+        android:id="@+id/listVoices"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:divider="#2C2C2C"
+        android:dividerHeight="1dp"/>
+
+</LinearLayout>

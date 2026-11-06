@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#121212"
+    android:padding="16dp">
+
+    <!-- Header Section -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp">
+        
+        <ImageButton 
+            android:id="@+id/btnBackFromPlayer" 
+            android:layout_width="48dp" 
+            android:layout_height="48dp" 
+            android:src="@android:drawable/ic_menu_revert" 
+            android:tint="#FFFFFF" 
+            android:background="?attr/selectableItemBackground" 
+            android:layout_alignParentStart="true"
+            android:contentDescription="Cancel Reading"/>
+            
+        <TextView 
+            android:layout_width="wrap_content" 
+            android:layout_height="wrap_content" 
+            android:text="Now Reading" 
+            android:textColor="#00E676" 
+            android:textSize="20sp" 
+            android:textStyle="bold" 
+            android:layout_centerVertical="true" 
+            android:layout_toEndOf="@id/btnBackFromPlayer" 
+            android:layout_marginStart="16dp"/>
+
+        <!-- More Options Button (Top Right) -->
+        <ImageButton
+            android:id="@+id/btnMoreOptionsPlayer"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@android:drawable/ic_menu_more"
+            android:tint="#FFFFFF"
+            android:background="?attr/selectableItemBackground"
+            android:layout_alignParentEnd="true"
+            android:contentDescription="More Options"/>
+    </RelativeLayout>
+
+    <!-- Main Text Reading Area -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#1E1E1E"
+        android:padding="12dp"
+        android:layout_marginBottom="12dp">
+
+        <TextView
+            android:id="@+id/tvPlayerText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Loading your text..."
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:lineSpacingExtra="6dp"/>
+    </ScrollView>
+
+    <!-- Live Text Tracking & Page Indicator -->
+    <TextView
+        android:id="@+id/tvPageIndicator"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Page 1 | Status: Ready"
+        android:textColor="#82B1FF"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Navigation Controls (Row 1) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginBottom="12dp">
+
+        <Button
+            android:id="@+id/btnPrevPage"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="55dp"
+            android:text="PREV PAGE"
+            android:textSize="12sp"
+            android:backgroundTint="#424242"
+            android:textColor="#FFFFFF"
+            android:layout_marginEnd="4dp"/>
+
+        <Button
+            android:id="@+id/btnRewind"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="55dp"
+            android:text="REW 10s"
+            android:textSize="12sp"
+            android:backgroundTint="#424242"
+            android:textColor="#FFFFFF"
+            android:layout_marginEnd="4dp"/>
+
+        <Button
+            android:id="@+id/btnForward"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="55dp"
+            android:text="FF 10s"
+            android:textSize="12sp"
+            android:backgroundTint="#424242"
+            android:textColor="#FFFFFF"
+            android:layout_marginEnd="4dp"/>
+
+        <Button
+            android:id="@+id/btnNextPage"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="55dp"
+            android:text="NEXT PAGE"
+            android:textSize="12sp"
+            android:backgroundTint="#424242"
+            android:textColor="#FFFFFF"/>
+    </LinearLayout>
+
+    <!-- Main Play/Pause Control (Row 2) -->
+    <Button
+        android:id="@+id/btnPlayPause"
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:text="PLAY"
+        android:backgroundTint="#00E676"
+        android:textColor="#121212"
+        android:textSize="18sp"
+        android:textStyle="bold"/>
+
+</LinearLayout>

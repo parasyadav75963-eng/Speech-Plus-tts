@@ -1,0 +1,1177 @@
+========== FRONTEND ==========
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#121212">
+<LinearLayout android:id="@+id/headerLayout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentTop="true" android:orientation="horizontal" android:padding="16dp" android:background="#1E1E1E" android:gravity="center_vertical"><TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Speech Plus TTS" android:textColor="#00E676" android:textSize="22sp" android:textStyle="bold"/><ImageButton android:id="@+id/btnNotificationCenter" android:layout_width="48dp" android:layout_height="48dp" android:src="@android:drawable/ic_popup_reminder" android:tint="#00E676" android:background="?attr/selectableItemBackground"/><ImageButton android:id="@+id/btnVoiceSearch" android:layout_width="48dp" android:layout_height="48dp" android:src="@android:drawable/ic_btn_speak_now" android:tint="#FFFFFF" android:background="?attr/selectableItemBackground"/></LinearLayout>
+<LinearLayout android:id="@+id/searchLayout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/headerLayout" android:padding="8dp"><EditText android:id="@+id/edtSearch" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="Search..." android:textColor="#FFFFFF" android:textColorHint="#AAAAAA"/><ImageButton android:id="@+id/btnClearSearch" android:layout_width="40dp" android:layout_height="40dp" android:src="@android:drawable/ic_menu_close_clear_cancel" android:visibility="gone"/></LinearLayout>
+<HorizontalScrollView android:id="@+id/bottomTabs" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:background="#2C2C2C" android:scrollbars="none"><LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="4dp"><Button android:id="@+id/btnTabHome" android:text="HOME" android:layout_width="wrap_content" android:layout_height="wrap_content" android:backgroundTint="#00E676" android:textColor="#FFFFFF" android:layout_marginEnd="4dp"/><Button android:id="@+id/btnTabModes" android:text="MODES" android:layout_width="wrap_content" android:layout_height="wrap_content" android:backgroundTint="#455A64" android:textColor="#B0BEC5" android:layout_marginEnd="4dp"/><Button android:id="@+id/btnTabLanguages" android:text="LANGUAGES" android:layout_width="wrap_content" android:layout_height="wrap_content" android:backgroundTint="#455A64" android:textColor="#B0BEC5" android:layout_marginEnd="4dp"/><Button android:id="@+id/btnTabVoices" android:text="VOICES" android:layout_width="wrap_content" android:layout_height="wrap_content" android:backgroundTint="#455A64" android:textColor="#B0BEC5" android:layout_marginEnd="4dp"/><Button android:id="@+id/btnTabAdvanced" android:text="ADVANCED" android:layout_width="wrap_content" android:layout_height="wrap_content" android:backgroundTint="#455A64" android:textColor="#B0BEC5" android:layout_marginEnd="4dp"/><Button android:id="@+id/btnTabMore" android:text="MORE" android:layout_width="wrap_content" android:layout_height="wrap_content" android:backgroundTint="#455A64" android:textColor="#B0BEC5"/></LinearLayout></HorizontalScrollView>
+<FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@id/searchLayout" android:layout_above="@id/bottomTabs">
+<ScrollView android:id="@+id/tabHome" android:layout_width="match_parent" android:layout_height="match_parent"><LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp"><TextView android:text="Text-to-Audio Generator" android:textColor="#00E676" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold"/><EditText android:id="@+id/editAudioText" android:layout_width="match_parent" android:layout_height="100dp" android:hint="Type text..." android:textColor="#FFFFFF"/><Button android:id="@+id/btnGenerateAudio" android:text="Generate Audio" android:layout_width="match_parent" android:layout_height="wrap_content"/><LinearLayout android:id="@+id/layoutAudioStatus" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" android:layout_marginTop="8dp"><TextView android:id="@+id/tvAudioStatus" android:text="Processing..." android:textColor="#FFFFFF" android:layout_width="wrap_content" android:layout_height="wrap_content"/><ProgressBar android:id="@+id/progressAudioGen" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:indeterminate="true"/></LinearLayout><LinearLayout android:id="@+id/layoutMediaControls" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" android:layout_marginTop="8dp"><Button android:id="@+id/btnRewind" android:text="-10s" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"/><Button android:id="@+id/btnPlayPauseAudio" android:text="▶ Play" android:layout_width="0dp" android:layout_weight="2" android:layout_height="wrap_content"/><Button android:id="@+id/btnFastForward" android:text="+10s" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"/></LinearLayout><LinearLayout android:id="@+id/layoutExportControls" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" android:layout_marginTop="8dp"><Button android:id="@+id/btnShareAudio" android:text="Share" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"/><Button android:id="@+id/btnSaveAudio" android:text="SAVE AUDIO" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:backgroundTint="#6200EE" android:textColor="#FFFFFF"/></LinearLayout><Switch android:id="@+id/switchSilentMode" android:text="Respect Silent Mode" android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp"/><TextView android:text="--- Battery Announcer ---" android:textColor="#00E676" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:textStyle="bold"/><Switch android:id="@+id/switchBattery" android:text="Enable Battery Announcer" android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content"/><Switch android:id="@+id/switchCharger" android:text="Announce Charger Connected/Disconnected" android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content"/><Switch android:id="@+id/switchBatteryAlerts" android:text="Announce Battery Low (20%) &amp; Full" android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content"/><TextView android:text="Battery Announcement Interval:" android:textColor="#B0BEC5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"/><Spinner android:id="@+id/spinnerBatteryInterval" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#FFFFFF"/><LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"><Button android:id="@+id/btnPreviewBattery" android:text="TEST" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"/><Button android:id="@+id/btnSaveBattery" android:text="SAVE SETTINGS" android:layout_width="0dp" android:layout_weight="2" android:layout_height="wrap_content" android:backgroundTint="#6200EE" android:textColor="#FFFFFF"/></LinearLayout><TextView android:text="--- Time Announcer ---" android:textColor="#00E676" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:textStyle="bold"/><Switch android:id="@+id/switchTime" android:text="Enable Time Announcer" android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content"/><TextView android:text="Time Format Setup:" android:textColor="#B0BEC5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"/><Spinner android:id="@+id/spinnerTimeFormat" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#FFFFFF"/><TextView android:text="Time Announcement Interval:" android:textColor="#B0BEC5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"/><Spinner android:id="@+id/spinnerTimeInterval" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#FFFFFF"/><LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"><Button android:id="@+id/btnPreviewTime" android:text="TEST" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"/><Button android:id="@+id/btnSaveTime" android:text="SAVE SETTINGS" android:layout_width="0dp" android:layout_weight="2" android:layout_height="wrap_content" android:backgroundTint="#6200EE" android:textColor="#FFFFFF"/></LinearLayout><TextView android:text="--- Call Announcer ---" android:textColor="#00E676" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:textStyle="bold"/><Switch android:id="@+id/switchCall" android:text="Enable Call Announcer" android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content"/><TextView android:text="Caller ID Announcement Format:" android:textColor="#B0BEC5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"/><Spinner android:id="@+id/spinnerCallFormat" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#FFFFFF"/><TextView android:text="Repeat Call Announcement:" android:textColor="#B0BEC5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"/><Spinner android:id="@+id/spinnerCallRepeat" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#FFFFFF"/><LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"><Button android:id="@+id/btnPreviewCall" android:text="TEST" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"/><Button android:id="@+id/btnSaveCall" android:text="SAVE SETTINGS" android:layout_width="0dp" android:layout_weight="2" android:layout_height="wrap_content" android:backgroundTint="#6200EE" android:textColor="#FFFFFF"/></LinearLayout></LinearLayout></ScrollView>
+<ScrollView android:id="@+id/tabVoices" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone"><LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp"><TextView android:text="Select Language:" android:textColor="#00E676" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"/><Spinner android:id="@+id/spinnerVoiceLanguage" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#FFFFFF"/><TextView android:text="Select TTS Engine:" android:textColor="#00E676" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"/><Spinner android:id="@+id/spinnerVoiceEngine" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#FFFFFF"/><TextView android:text="Select Voice Variant:" android:textColor="#00E676" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"/><Spinner android:id="@+id/spinnerVoiceVariant" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#FFFFFF"/><TextView android:id="@+id/lblVoicesRate" android:text="Speech Rate" android:textColor="#FFFFFF" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp"/><LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content"><Button android:id="@+id/btnRateMinus" android:text="-" android:layout_width="wrap_content" android:layout_height="wrap_content"/><SeekBar android:id="@+id/seekVoiceRate" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_gravity="center_vertical"/><Button android:id="@+id/btnRatePlus" android:text="+" android:layout_width="wrap_content" android:layout_height="wrap_content"/></LinearLayout><TextView android:id="@+id/lblVoicesPitch" android:text="Speech Pitch" android:textColor="#FFFFFF" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"/><LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content"><Button android:id="@+id/btnPitchMinus" android:text="-" android:layout_width="wrap_content" android:layout_height="wrap_content"/><SeekBar android:id="@+id/seekVoicePitch" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_gravity="center_vertical"/><Button android:id="@+id/btnPitchPlus" android:text="+" android:layout_width="wrap_content" android:layout_height="wrap_content"/></LinearLayout><TextView android:id="@+id/lblVoicesVolume" android:text="Voice Volume" android:textColor="#FFFFFF" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"/><SeekBar android:id="@+id/seekVoiceVolume" android:layout_width="match_parent" android:layout_height="wrap_content"/><LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"><Button android:id="@+id/btnTestVoiceSingle" android:text="TEST" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"/><Button android:id="@+id/btnDefaultVoice" android:text="RESET" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"/><Button android:id="@+id/btnSaveVoiceSettings" android:text="SAVE" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:backgroundTint="#6200EE" android:textColor="#FFFFFF"/></LinearLayout><TextView android:text="Configured Languages:" android:textColor="#00E676" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:textStyle="bold"/><LinearLayout android:id="@+id/layoutConfiguredLanguages" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"/></LinearLayout></ScrollView>
+<ScrollView android:id="@+id/tabLanguages" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone"><LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp"><LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp"><Button android:id="@+id/btnSelectAllLangs" android:text="Select All" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"/><Button android:id="@+id/btnClearAllLangs" android:text="Clear All" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="8dp"/></LinearLayout><LinearLayout android:id="@+id/layoutLanguagesList" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"/></LinearLayout></ScrollView>
+<ScrollView android:id="@+id/tabAdvanced" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone"><LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp"><CheckBox android:id="@+id/chkForceRate" android:text="Force Override App Rate" android:textColor="#FFFFFF" android:layout_width="wrap_content" android:layout_height="wrap_content"/><CheckBox android:id="@+id/chkForcePitch" android:text="Force Override App Pitch" android:textColor="#FFFFFF" android:layout_width="wrap_content" android:layout_height="wrap_content"/><CheckBox android:id="@+id/chkStripAttributes" android:text="Strip Symbols &amp; Emojis" android:textColor="#FFFFFF" android:layout_width="wrap_content" android:layout_height="wrap_content"/><Button android:id="@+id/btnIgnoreBattery" android:text="IGNORE BATTERY OPTIMIZATIONS" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:backgroundTint="#6200EE"/><TextView android:text="Number Formatting Processing:" android:textColor="#00E676" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp"/><Spinner android:id="@+id/spinnerNumFormat" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#FFFFFF"/><TextView android:text="Number Language Match Rules:" android:textColor="#00E676" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"/><Spinner android:id="@+id/spinnerNumLang" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#FFFFFF"/><TextView android:text="Punctuation Reading Style:" android:textColor="#00E676" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"/><Spinner android:id="@+id/spinnerPunctuation" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#FFFFFF"/></LinearLayout></ScrollView>
+<ScrollView android:id="@+id/tabMore" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone"><LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp"><ImageView android:layout_width="100dp" android:layout_height="100dp" android:src="@mipmap/ic_launcher" android:layout_gravity="center" android:layout_marginBottom="16dp"/><TextView android:text="Speech Plus TTS" android:textColor="#FFFFFF" android:textSize="24sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"/><TextView android:text="Version 4.0.0 (Stable)" android:textColor="#00E676" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:layout_marginBottom="24dp"/><TextView android:text="System Controls" android:textColor="#B0BEC5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" android:textSize="14sp"/><Button android:id="@+id/btnOpenSystemTts" android:text="OPEN DEVICE TTS SETTINGS" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:backgroundTint="#6200EE"/><TextView android:text="App Information" android:textColor="#B0BEC5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" android:textSize="14sp" android:layout_marginTop="24dp"/><Button android:id="@+id/btnOpenAboutPage" android:text="ABOUT SPEECH PLUS TTS" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/><TextView android:text="Support &amp; Community" android:textColor="#B0BEC5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" android:textSize="14sp" android:layout_marginTop="24dp"/><Button android:id="@+id/btnJoinCommunity" android:text="JOIN ITFB COMMUNITY" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:backgroundTint="#455A64" android:textColor="#FFFFFF"/><Button android:id="@+id/btnContactUs" android:text="CONTACT DEVELOPER" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:backgroundTint="#455A64" android:textColor="#FFFFFF"/></LinearLayout></ScrollView>
+<ScrollView android:id="@+id/tabModes" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone"><RadioGroup android:id="@+id/radioGroupModes" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp"><RadioButton android:id="@+id/radioMode0" android:text="Standard Mode" android:textColor="#FFFFFF" android:layout_width="wrap_content" android:layout_height="wrap_content"/><RadioButton android:id="@+id/radioMode1" android:text="Fast Mode (Zero Latency)" android:textColor="#FFFFFF" android:layout_width="wrap_content" android:layout_height="wrap_content"/><RadioButton android:id="@+id/radioMode2" android:text="Quality Mode (HD Voice)" android:textColor="#FFFFFF" android:layout_width="wrap_content" android:layout_height="wrap_content"/></RadioGroup></ScrollView>
+</FrameLayout></RelativeLayout>
+
+========== ALL JAVA CODE ==========
+
+--- app/src/main/java/com/speechplus/tts/SpeechPlusService.java ---
+package com.speechplus.tts;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.media.AudioFormat;
+import android.speech.tts.SynthesisCallback;
+import android.speech.tts.SynthesisRequest;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.TextToSpeechService;
+import android.speech.tts.UtteranceProgressListener;
+import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
+
+public class SpeechPlusService extends TextToSpeechService {
+    private TextToSpeech internalTts;
+    private boolean isReady = false;
+    private SharedPreferences prefs;
+    private CountDownLatch currentLatch;
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        prefs = getSharedPreferences("SpeechPlusPrefs", Context.MODE_PRIVATE);
+        internalTts = new TextToSpeech(this, status -> {
+            if (status == TextToSpeech.SUCCESS) {
+                setupUtteranceListener();
+                isReady = true;
+            }
+        });
+    }
+
+    private void setupUtteranceListener() {
+        internalTts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+            @Override
+            public void onStart(String utteranceId) {}
+            
+            @Override
+            public void onDone(String utteranceId) { releaseLatch(); }
+            
+            @Override
+            public void onError(String utteranceId) { releaseLatch(); }
+            
+            // Fix: No @Override here to prevent API 29 compile crash
+            public void onStop(String utteranceId, boolean interrupted) { releaseLatch(); }
+        });
+    }
+
+    private void releaseLatch() {
+        if (currentLatch != null) {
+            currentLatch.countDown();
+        }
+    }
+
+    // Fix: Corrected method name from onSynthesis to onSynthesizeText
+    @Override
+    protected void onSynthesizeText(SynthesisRequest request, SynthesisCallback callback) {
+        if (!isReady || internalTts == null) {
+            callback.error();
+            return;
+        }
+        String text = request.getCharSequenceText().toString();
+        
+        if (prefs.getBoolean("strip_attributes", false)) {
+            text = text.replaceAll("[^a-zA-Z0-9.,!? ]", "");
+        }
+        if (prefs.getBoolean("force_pitch", false)) {
+            internalTts.setPitch(prefs.getInt("voice_pitch", 100) / 100.0f);
+        }
+        if (prefs.getBoolean("force_rate", false)) {
+            internalTts.setSpeechRate(prefs.getInt("voice_rate", 100) / 100.0f);
+        }
+
+        callback.start(16000, AudioFormat.ENCODING_PCM_16BIT, 1);
+        currentLatch = new CountDownLatch(1);
+        String utteranceId = "utter_msg_" + System.currentTimeMillis();
+        internalTts.speak(text, TextToSpeech.QUEUE_FLUSH, null, utteranceId);
+        
+        try {
+            currentLatch.await();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        callback.done();
+    }
+
+    @Override
+    protected void onStop() {
+        if (internalTts != null) {
+            internalTts.stop();
+        }
+        releaseLatch();
+    }
+
+    @Override
+    protected String[] onGetLanguage() {
+        return new String[]{"eng", "USA", ""};
+    }
+
+    @Override
+    protected int onIsLanguageAvailable(String lang, String country, String variant) {
+        if (internalTts != null) {
+            return internalTts.isLanguageAvailable(new Locale(lang, country, variant));
+        }
+        return TextToSpeech.LANG_AVAILABLE;
+    }
+
+    @Override
+    protected int onLoadLanguage(String lang, String country, String variant) {
+        if (internalTts != null) {
+            return internalTts.setLanguage(new Locale(lang, country, variant));
+        }
+        return TextToSpeech.LANG_AVAILABLE;
+    }
+
+    @Override
+    public void onDestroy() {
+        if (internalTts != null) {
+            internalTts.stop();
+            internalTts.shutdown();
+        }
+        super.onDestroy();
+    }
+}
+
+--- app/src/main/java/com/speechplus/tts/MainActivity.java ---
+package com.speechplus.tts;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.SharedPreferences;
+import android.os.BatteryManager;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.Toast;
+import java.util.Calendar;
+
+public class MainActivity extends Activity {
+    private SharedPreferences prefs;
+
+    
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        
+        prefs = getSharedPreferences("SpeechPlusPrefs", MODE_PRIVATE);
+
+        // Start our 100% working Smart Announcer Service in the background
+        startService(new Intent(this, SmartAnnouncerService.class));
+
+        setupTabs();
+        setupAllSpinners();
+        setupTalkBackTabDescriptions();
+        setupTestButtons();
+    }
+
+    private void setupTalkBackTabDescriptions() {
+        // Find Tab Buttons/Views by standard IDs and set their English Descriptions for TalkBack
+        View tabHome = findViewById(R.id.tabHome);
+        if (tabHome != null) tabHome.setContentDescription(getString(R.string.desc_tab_home));
+
+        View tabModes = findViewById(R.id.tabModes);
+        if (tabModes != null) tabModes.setContentDescription(getString(R.string.desc_tab_modes));
+
+        View tabLanguages = findViewById(R.id.tabLanguages);
+        if (tabLanguages != null) tabLanguages.setContentDescription(getString(R.string.desc_tab_languages));
+        View tabVoices = findViewById(R.id.tabVoices);
+        if (tabVoices != null) tabVoices.setContentDescription(getString(R.string.desc_tab_voices));
+
+        View tabAdvanced = findViewById(R.id.tabAdvanced);
+        if (tabAdvanced != null) tabAdvanced.setContentDescription(getString(R.string.desc_tab_advanced));
+
+        View tabMore = findViewById(R.id.tabMore);
+        if (tabMore != null) tabMore.setContentDescription(getString(R.string.desc_tab_more));
+    }
+
+    private void setupTestButtons() {
+        Button btnTestTime = findViewById(getResources().getIdentifier("btnTestTime", "id", getPackageName()));
+        if (btnTestTime != null) {
+            btnTestTime.setOnClickListener(new View.OnClickListener() {
+                
+                public void onClick(View v) {
+                    testCurrentTime();
+                }
+            });
+        }
+
+        Button btnTestBattery = findViewById(getResources().getIdentifier("btnTestBattery", "id", getPackageName()));
+        if (btnTestBattery != null) {
+            btnTestBattery.setOnClickListener(new View.OnClickListener() {
+                
+                public void onClick(View v) {
+                    testCurrentBattery();
+                }
+            });
+        }
+    }
+
+    private void testCurrentTime() {
+        Calendar c = Calendar.getInstance();
+        int minute = c.get(Calendar.MINUTE);
+        int hour = c.get(Calendar.HOUR);
+        if (hour == 0) hour = 12;
+        String amPm = c.get(Calendar.AM_PM) == Calendar.AM ? "AM" : "PM";
+        String timeText = "The time is " + hour + " " + (minute == 0 ? "o'clock" : minute) + " " + amPm;
+        Toast.makeText(this, timeText, Toast.LENGTH_SHORT).show();
+        speakTestText(timeText);
+    }
+
+    private void testCurrentBattery() {
+        IntentFilter ifilter = new IntentFilter(Intent.ACTION_BATTERY_CHANGED);
+        Intent batteryStatus = registerReceiver(null, ifilter);
+        int level = batteryStatus != null ? batteryStatus.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) : -1;
+        String batteryText = "Current battery level is " + level + " percent";
+        Toast.makeText(this, batteryText, Toast.LENGTH_SHORT).show();
+        speakTestText(batteryText);
+    }
+
+    private android.speech.tts.TextToSpeech testTts;
+
+    private void speakTestText(String text) {
+        if (testTts == null) {
+            testTts = new android.speech.tts.TextToSpeech(this, status -> {
+                if (status == android.speech.tts.TextToSpeech.SUCCESS) {
+                    playChimeAndSpeak(text);
+                }
+            });
+        } else {
+            playChimeAndSpeak(text);
+        }
+    }
+
+    private void playChimeAndSpeak(String text) {
+        try {
+            android.net.Uri soundUri = android.media.RingtoneManager.getDefaultUri(android.media.RingtoneManager.TYPE_NOTIFICATION);
+            android.media.MediaPlayer mp = android.media.MediaPlayer.create(this, soundUri);
+            if (mp != null) {
+                mp.setOnCompletionListener(mediaPlayer -> {
+                    mediaPlayer.release();
+                    testTts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, null);
+                });
+                mp.start();
+            } else {
+                testTts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, null);
+            }
+        } catch (Exception e) {
+            testTts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, null);
+        }
+    }
+
+    
+    protected void onDestroy() {
+        if (testTts != null) {
+            testTts.stop();
+            testTts.shutdown();
+        }
+        super.onDestroy();
+    }
+
+    private void setupTabs() {
+        final android.view.View layoutHome = findViewById(getResources().getIdentifier("layoutAudioStatus", "id", getPackageName()));
+        final android.view.View layoutModes = findViewById(getResources().getIdentifier("radioGroupModes", "id", getPackageName()));
+        final android.view.View layoutLanguages = findViewById(getResources().getIdentifier("layoutLanguagesList", "id", getPackageName()));
+        
+        android.view.View tabHome = findViewById(getResources().getIdentifier("tabHome", "id", getPackageName()));
+        android.view.View tabModes = findViewById(getResources().getIdentifier("tabModes", "id", getPackageName()));
+        android.view.View tabLanguages = findViewById(getResources().getIdentifier("tabLanguages", "id", getPackageName()));
+
+        if(tabHome != null) tabHome.setOnClickListener(v -> { if(layoutHome != null) layoutHome.setVisibility(android.view.View.VISIBLE); if(layoutModes != null) layoutModes.setVisibility(android.view.View.GONE); if(layoutLanguages != null) layoutLanguages.setVisibility(android.view.View.GONE); });
+        if(tabModes != null) tabModes.setOnClickListener(v -> { if(layoutHome != null) layoutHome.setVisibility(android.view.View.GONE); if(layoutModes != null) layoutModes.setVisibility(android.view.View.VISIBLE); if(layoutLanguages != null) layoutLanguages.setVisibility(android.view.View.GONE); });
+        if(tabLanguages != null) tabLanguages.setOnClickListener(v -> { if(layoutHome != null) layoutHome.setVisibility(android.view.View.GONE); if(layoutModes != null) layoutModes.setVisibility(android.view.View.GONE); if(layoutLanguages != null) layoutLanguages.setVisibility(android.view.View.VISIBLE); });
+    }
+
+    private void setupSpinner(String idName, String[] items) {
+        android.widget.Spinner spinner = findViewById(getResources().getIdentifier(idName, "id", getPackageName()));
+        if (spinner != null) {
+            android.widget.ArrayAdapter<String> adapter = new android.widget.ArrayAdapter<>(this, android.R.layout.simple_spinner_item, items);
+            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+            spinner.setAdapter(adapter);
+        }
+    }
+
+    private void setupAllSpinners() {
+        setupSpinner("spinnerBatteryInterval", new String[]{"10 Minutes", "20 Minutes", "30 Minutes", "1 Hour"});
+        setupSpinner("spinnerTimeInterval", new String[]{"15 Minutes", "30 Minutes", "1 Hour"});
+        setupSpinner("spinnerTimeFormat", new String[]{"12-Hour AM/PM", "24-Hour Military"});
+        setupSpinner("spinnerCallFormat", new String[]{"Caller Name Only", "Number Only", "Name and Number"});
+        setupSpinner("spinnerCallRepeat", new String[]{"Once", "Twice", "Continuously"});
+    }
+
+}
+
+--- app/src/main/java/com/speechplus/tts/AboutActivity.java ---
+package com.speechplus.tts;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.ProgressDialog;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import android.widget.Toast;
+import androidx.core.content.FileProvider;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.net.URLEncoder;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+public class AboutActivity extends Activity {
+
+    private void openWhatsApp(String phone, String msg) {
+        try {
+            String url = "https://api.whatsapp.com/send?phone=" + phone + "&text=" + URLEncoder.encode(msg, "UTF-8");
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (Exception e) {
+            Toast.makeText(this, "WhatsApp error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void openUrl(String url) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (Exception e) {
+            Toast.makeText(this, "Cannot open: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private Button makeButton(String text, LinearLayout.LayoutParams lp) {
+        Button b = new Button(this);
+        b.setText(text);
+        b.setLayoutParams(lp);
+        return b;
+    }
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        ScrollView scrollView = new ScrollView(this);
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setPadding(32, 32, 32, 32);
+
+        TextView tvTitle = new TextView(this);
+        tvTitle.setText("Interested Technology for Blind");
+        tvTitle.setTextSize(22);
+        tvTitle.setTypeface(null, android.graphics.Typeface.BOLD);
+        tvTitle.setTextColor(0xFFFFFFFF);
+        tvTitle.setPadding(0, 0, 0, 8);
+        layout.addView(tvTitle);
+
+        TextView tvSubTitle = new TextView(this);
+        tvSubTitle.setText("Speech Plus TTS - Official Community & Support");
+        tvSubTitle.setTextSize(14);
+        tvSubTitle.setTextColor(0xFF00E676);
+        tvSubTitle.setPadding(0, 0, 0, 16);
+        layout.addView(tvSubTitle);
+
+        TextView tvDesc = new TextView(this);
+        String desc = "Welcome to Interested Technology for Blind Community – The Real Game-Changer for Visually Impaired Users!\n\n"
+                + "We don't just talk tech – we make tech *feelable*. From screen reader mastery to groundbreaking accessible tools like Speech Plus TTS, from accessible gaming to smart Android hacks – this is the ultimate empowerment zone for blind users who want to explore their technology beyond limits.\n\n"
+                + "Our community is not just a group – it's confidence, clarity, and independence rolled into one. Whether you're a beginner or a tech ninja with no sight, here you'll find genuine guidance, voice-first apps, peer support, and innovations that truly speak your language – audio!\n\n"
+                + "⚡ Real tricks. 💡 Real empowerment. 🎧 100% Voice-Accessible. No confusion. No complications. Just pure usable tech.\n\n"
+                + "Join our growing community – because *here, blindness meets brilliance!*";
+        tvDesc.setText(desc);
+        tvDesc.setTextSize(15);
+        tvDesc.setTextColor(0xFFE0E0E0);
+        tvDesc.setLineSpacing(6f, 1f);
+        tvDesc.setPadding(0, 0, 0, 24);
+        layout.addView(tvDesc);
+
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(0, 0, 0, 16);
+
+        // 1. Check for Updates
+        Button btnCheckUpdate = makeButton("Check for Updates", lp);
+        btnCheckUpdate.setOnClickListener(v -> checkForUpdatesDirect());
+        layout.addView(btnCheckUpdate);
+
+        // 2. YouTube Channel & Tutorials
+        Button btnYt = makeButton("Visit YouTube Channel & Tutorials", lp);
+        btnYt.setOnClickListener(v -> openUrl("https://www.youtube.com/@InterestedTechnologyforBlind"));
+        layout.addView(btnYt);
+
+        // 3. Web Portal
+        Button btnPortal = makeButton("Join our groups (Web Portal)", lp);
+        btnPortal.setOnClickListener(v -> openUrl("https://react-9bhsjt.onspace.build"));
+        layout.addView(btnPortal);
+
+        // 4. Helpline 1 Join Request
+        Button btnWa1 = makeButton("Join Request (WhatsApp +916260503286)", lp);
+        btnWa1.setOnClickListener(v -> openWhatsApp("916260503286", "Hello, I want to join Interested Technology for Blind group"));
+        layout.addView(btnWa1);
+
+        // 5. Helpline 2 Join Request
+        Button btnWa2 = makeButton("Join Request (WhatsApp +919303472553)", lp);
+        btnWa2.setOnClickListener(v -> openWhatsApp("919303472553", "Hello, I want to join Interested Technology for Blind group"));
+        layout.addView(btnWa2);
+
+        // 6. WhatsApp Channel
+        Button btnWaChannel = makeButton("Follow WhatsApp Channel", lp);
+        btnWaChannel.setOnClickListener(v -> openUrl("https://whatsapp.com/channel/0029Va4fpB4GJP8PZEIV5m2e"));
+        layout.addView(btnWaChannel);
+
+        // 7. Telegram Channel
+        Button btnTgChannel = makeButton("Join Telegram Channel", lp);
+        btnTgChannel.setOnClickListener(v -> openUrl("https://t.me/interestedtechnologyforblind"));
+        layout.addView(btnTgChannel);
+
+        // 8. Facebook Page
+        Button btnFb = makeButton("Follow on Facebook", lp);
+        btnFb.setOnClickListener(v -> openUrl("https://facebook.com/Interestedtechnologyforblind"));
+        layout.addView(btnFb);
+
+        // 9. GitHub Repository
+        Button btnGithub = makeButton("View GitHub Repository", lp);
+        btnGithub.setOnClickListener(v -> openUrl("https://github.com/parasyadav75963-eng/Speech-Plus-tts"));
+        layout.addView(btnGithub);
+
+        // 10. Email Support
+        Button btnEmail = makeButton("Contact via Email (contact.i.t.f.b@gmail.com)", lp);
+        btnEmail.setOnClickListener(v -> {
+            try {
+                Intent emailIntent = new Intent(Intent.ACTION_SENDTO);
+                emailIntent.setData(Uri.parse("mailto:contact.i.t.f.b@gmail.com"));
+                emailIntent.putExtra(Intent.EXTRA_SUBJECT, "Speech Plus TTS - Community Inquiry");
+                startActivity(Intent.createChooser(emailIntent, "Send Email"));
+            } catch (Exception e) {
+                Toast.makeText(this, "Email client not available", Toast.LENGTH_SHORT).show();
+            }
+        });
+        layout.addView(btnEmail);
+
+        scrollView.addView(layout);
+        setContentView(scrollView);
+    }
+
+    private void checkForUpdatesDirect() {
+        ProgressDialog progress = new ProgressDialog(this);
+        progress.setMessage("Checking for updates...");
+        progress.setCancelable(false);
+        progress.show();
+
+        new Thread(() -> {
+            try {
+                URL url = new URL("https://api.github.com/repos/parasyadav75963-eng/Speech-Plus-tts/releases/latest");
+                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                conn.setRequestMethod("GET");
+                conn.setRequestProperty("User-Agent", "SpeechPlusTTS-Updater");
+                conn.setConnectTimeout(10000);
+                conn.setReadTimeout(10000);
+
+                if (conn.getResponseCode() == 200) {
+                    InputStream in = conn.getInputStream();
+                    java.util.Scanner s = new java.util.Scanner(in).useDelimiter("\\A");
+                    String resp = s.hasNext() ? s.next() : "";
+                    JSONObject json = new JSONObject(resp);
+                    String latestTag = json.optString("tag_name", "");
+
+                    JSONArray assets = json.optJSONArray("assets");
+                    String downloadUrl = "";
+                    if (assets != null) {
+                        for (int i = 0; i < assets.length(); i++) {
+                            JSONObject asset = assets.getJSONObject(i);
+                            String name = asset.optString("name", "");
+                            if (name.endsWith(".apk")) {
+                                downloadUrl = asset.optString("browser_download_url", "");
+                                break;
+                            }
+                        }
+                    }
+
+                    final String finalUrl = downloadUrl;
+                    runOnUiThread(() -> {
+                        progress.dismiss();
+                        String curVer = "1.6.0"; try { curVer = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) {} curVer = curVer.replace("v", "").trim(); String cleanTag = latestTag.replace("v", "").trim(); if (cleanTag.equals(curVer)) { new AlertDialog.Builder(AboutActivity.this).setTitle("Speech Plus TTS is Up to Date").setMessage("You are already using the latest version (v" + curVer + ").").setPositiveButton("OK", null).show(); } else if (!finalUrl.isEmpty()) {
+                            showUpdatePrompt(latestTag, finalUrl);
+                        } else {
+                            Toast.makeText(AboutActivity.this, "No APK asset found in release " + latestTag, Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                } else {
+                    int code = conn.getResponseCode();
+                    runOnUiThread(() -> {
+                        progress.dismiss();
+                        Toast.makeText(AboutActivity.this, "Update check failed: Server code " + code, Toast.LENGTH_SHORT).show();
+                    });
+                }
+            } catch (Exception e) {
+                runOnUiThread(() -> {
+                    progress.dismiss();
+                    Toast.makeText(AboutActivity.this, "Network error checking update: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                });
+            }
+        }).start();
+    }
+
+    private void showUpdatePrompt(String tag, String dlUrl) {
+        new AlertDialog.Builder(this)
+                .setTitle("Update Available (" + tag + ")")
+                .setMessage("A new official release is available. Download and install now?")
+                .setPositiveButton("Update Now", (d, w) -> downloadAndInstall(dlUrl))
+                .setNegativeButton("Later", null)
+                .show();
+    }
+
+    private void downloadAndInstall(String dlUrl) {
+        ProgressDialog progress = new ProgressDialog(this);
+        progress.setMessage("Downloading update...");
+        progress.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);
+        progress.setIndeterminate(false);
+        progress.setMax(100);
+        progress.setCancelable(false);
+        progress.show();
+
+        new Thread(() -> {
+            try {
+                URL url = new URL(dlUrl);
+                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                conn.setConnectTimeout(15000);
+                conn.setReadTimeout(30000);
+                int fileLength = conn.getContentLength();
+
+                File file = new File(getExternalFilesDir(null), "update.apk");
+                InputStream in = conn.getInputStream();
+                FileOutputStream out = new FileOutputStream(file);
+
+                byte[] buffer = new byte[8192];
+                long total = 0;
+                int count;
+                while ((count = in.read(buffer)) != -1) {
+                    total += count;
+                    if (fileLength > 0) {
+                        int progressPercent = (int) (total * 100 / fileLength);
+                        runOnUiThread(() -> progress.setProgress(progressPercent));
+                    }
+                    out.write(buffer, 0, count);
+                }
+                out.flush();
+                out.close();
+                in.close();
+
+                runOnUiThread(() -> {
+                    progress.dismiss();
+                    installApk(file);
+                });
+            } catch (Exception e) {
+                runOnUiThread(() -> {
+                    progress.dismiss();
+                    Toast.makeText(AboutActivity.this, "Download failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                });
+            }
+        }).start();
+    }
+
+    private void installApk(File file) {
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            Uri apkUri;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                apkUri = FileProvider.getUriForFile(this, getPackageName() + ".provider", file);
+                intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            } else {
+                apkUri = Uri.fromFile(file);
+            }
+            intent.setDataAndType(apkUri, "application/vnd.android.package-archive");
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+        } catch (Exception e) {
+            Toast.makeText(this, "Cannot install APK: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        }
+    }
+}
+
+--- app/src/main/java/com/speechplus/tts/SmartAnnouncerService.java ---
+package com.speechplus.tts;
+
+import android.app.Service;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.SharedPreferences;
+import android.media.AudioManager;
+import android.media.MediaPlayer;
+import android.media.RingtoneManager;
+import android.net.Uri;
+import android.os.BatteryManager;
+import android.os.IBinder;
+import android.speech.tts.TextToSpeech;
+import android.telephony.PhoneStateListener;
+import android.telephony.TelephonyManager;
+import java.util.Calendar;
+import java.util.Locale;
+
+public class SmartAnnouncerService extends Service implements TextToSpeech.OnInitListener {
+    private TextToSpeech tts;
+    private AudioManager audioManager;
+    private SharedPreferences prefs;
+    private boolean isTtsReady = false;
+    private BroadcastReceiver batteryReceiver;
+    private BroadcastReceiver timeReceiver;
+    private TelephonyManager telephonyManager;
+    private PhoneStateListener phoneStateListener;
+    private int lastBatteryLevel = -1;
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        prefs = getSharedPreferences("SpeechPlusPrefs", MODE_PRIVATE);
+        audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+        tts = new TextToSpeech(this, this);
+        registerReceivers();
+        try { setupCallListener(); } catch (java.lang.SecurityException e) { e.printStackTrace(); } catch (Exception e) {}
+    }
+
+    @Override
+    public void onInit(int status) {
+        if (status == TextToSpeech.SUCCESS) {
+            tts.setLanguage(Locale.US);
+            isTtsReady = true;
+        }
+    }
+
+    private boolean shouldSpeak() {
+        boolean respectSilent = prefs.getBoolean("silent_mode", false);
+        if (!respectSilent) return true;
+        return audioManager.getRingerMode() == AudioManager.RINGER_MODE_NORMAL;
+    }
+
+    private void playAudioFile(int resId) {
+        if (!shouldSpeak()) return;
+        try {
+            MediaPlayer mediaPlayer = MediaPlayer.create(this, resId);
+            if (mediaPlayer != null) {
+                mediaPlayer.setOnCompletionListener(mp -> mp.release());
+                mediaPlayer.start();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void playChimeAndSpeak(String text) {
+        if (!isTtsReady || !shouldSpeak()) return;
+        try {
+            Uri soundUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
+            MediaPlayer mp = MediaPlayer.create(this, soundUri);
+            if (mp != null) {
+                mp.setOnCompletionListener(mediaPlayer -> {
+                    mediaPlayer.release();
+                    tts.speak(text, TextToSpeech.QUEUE_ADD, null, null);
+                });
+                mp.start();
+            } else {
+                tts.speak(text, TextToSpeech.QUEUE_ADD, null, null);
+            }
+        } catch (Exception e) {
+            tts.speak(text, TextToSpeech.QUEUE_ADD, null, null);
+        }
+    }
+
+    private void registerReceivers() {
+        batteryReceiver = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context context, Intent intent) {
+                String action = intent.getAction();
+                if (Intent.ACTION_POWER_CONNECTED.equals(action) && prefs.getBoolean("announce_charger", false)) {
+                    playAudioFile(R.raw.charger_plugged);
+                } else if (Intent.ACTION_POWER_DISCONNECTED.equals(action) && prefs.getBoolean("announce_charger", false)) {
+                    playAudioFile(R.raw.charger_unplugged);
+                } else if (Intent.ACTION_BATTERY_CHANGED.equals(action) && prefs.getBoolean("announce_battery", false)) {
+                    int level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
+                    if (level == 20 && lastBatteryLevel != 20 && prefs.getBoolean("announce_battery_alerts", false)) {
+                        playAudioFile(R.raw.battery_low);
+                    }
+                    lastBatteryLevel = level;
+                }
+            }
+        };
+        IntentFilter batteryFilter = new IntentFilter();
+        batteryFilter.addAction(Intent.ACTION_POWER_CONNECTED);
+        batteryFilter.addAction(Intent.ACTION_POWER_DISCONNECTED);
+        batteryFilter.addAction(Intent.ACTION_BATTERY_CHANGED);
+        registerReceiver(batteryReceiver, batteryFilter);
+        timeReceiver = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context context, Intent intent) {
+                if (Intent.ACTION_TIME_TICK.equals(intent.getAction()) && prefs.getBoolean("announce_time", false)) {
+                    Calendar c = Calendar.getInstance();
+                    int minute = c.get(Calendar.MINUTE);
+                    int interval = Integer.parseInt(prefs.getString("time_interval", "60"));
+                    if (minute % interval == 0) {
+                        int hour = c.get(Calendar.HOUR);
+                        if (hour == 0) hour = 12;
+                        String amPm = c.get(Calendar.AM_PM) == Calendar.AM ? "AM" : "PM";
+                        String timeText = "The time is " + hour + " " + (minute == 0 ? "o'clock" : minute) + " " + amPm;
+                        // टाइम के लिए प्यारा साउंड बजेगा
+                        playChimeAndSpeak(timeText);
+                    }
+                }
+            }
+        };
+        IntentFilter timeFilter = new IntentFilter(Intent.ACTION_TIME_TICK);
+        registerReceiver(timeReceiver, timeFilter);
+    }
+
+    private void setupCallListener() {
+        telephonyManager = (TelephonyManager) getSystemService(Context.TELEPHONY_SERVICE);
+        phoneStateListener = new PhoneStateListener() {
+            @Override
+            public void onCallStateChanged(int state, String incomingNumber) {
+                if (state == TelephonyManager.CALL_STATE_RINGING && prefs.getBoolean("announce_call", false)) {
+                    String caller = (incomingNumber != null && !incomingNumber.isEmpty()) ? incomingNumber : "Unknown number";
+                    int formatIdx = prefs.getInt("call_format", 1);
+                    String textToSpeak = formatIdx == 1 ? "Incoming call from " + caller : caller;
+                    
+                    // रिंगटोन के साथ कोई एक्स्ट्रा साउंड नहीं, सीधा TTS बोलेगा
+                    if (isTtsReady && shouldSpeak()) {
+                        tts.speak(textToSpeak, TextToSpeech.QUEUE_ADD, null, null);
+                    }
+                }
+            }
+        };
+        telephonyManager.listen(phoneStateListener, PhoneStateListener.LISTEN_CALL_STATE);
+    }
+
+    @Override
+    public void onDestroy() {
+        if (tts != null) {
+            tts.stop();
+            tts.shutdown();
+        }
+        if (batteryReceiver != null) unregisterReceiver(batteryReceiver);
+        if (timeReceiver != null) unregisterReceiver(timeReceiver);
+        if (telephonyManager != null && phoneStateListener != null) {
+            telephonyManager.listen(phoneStateListener, PhoneStateListener.LISTEN_NONE);
+        }
+        super.onDestroy();
+    }
+
+    @Override
+    public IBinder onBind(Intent intent) {
+        return null;
+    }
+}
+
+--- app/src/main/java/com/speechplus/tts/SmartReaderActivity.java ---
+package com.speechplus.tts;
+
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.pdf.PdfRenderer;
+import android.media.AudioAttributes;
+import android.media.AudioManager;
+import android.media.ToneGenerator;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.ParcelFileDescriptor;
+import android.speech.tts.TextToSpeech;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import com.google.mlkit.vision.common.InputImage;
+import com.google.mlkit.vision.text.TextRecognition;
+import com.google.mlkit.vision.text.TextRecognizer;
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
+
+import java.util.Locale;
+
+public class SmartReaderActivity extends Activity {
+    private TextView tvReaderStatus, tvPageNumber;
+    private TextRecognizer recognizer;
+    private String extractedText = "";
+    
+    // Page Management
+    private int currentPage = 0;
+    private int totalPages = 0;
+    private Uri currentDocUri = null;
+    private boolean isPdf = false;
+
+    // Sounds & TTS
+    private ToneGenerator toneGen;
+    private boolean isScanning = false;
+    private TextToSpeech tts;
+    private SharedPreferences prefs;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_smart_reader);
+
+        prefs = getSharedPreferences("SpeechPlusPrefs", Context.MODE_PRIVATE);
+        tvReaderStatus = findViewById(R.id.tvReaderStatus);
+        tvPageNumber = findViewById(R.id.tvPageNumber);
+        
+        recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
+        
+        // Initialize Sound System on Media Volume
+        toneGen = new ToneGenerator(AudioManager.STREAM_MUSIC, 100);
+
+        // Initialize TTS on Media Volume
+        tts = new TextToSpeech(this, status -> {
+            if (status == TextToSpeech.SUCCESS) {
+                AudioAttributes audioAttributes = new AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                        .build();
+                tts.setAudioAttributes(audioAttributes);
+                tts.setLanguage(new Locale("hi", "IN")); 
+            }
+        });
+
+        setupButtons();
+    }
+
+    private void setupButtons() {
+        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+        findViewById(R.id.btnSelectDoc).setOnClickListener(v -> openFilePicker());
+
+        findViewById(R.id.btnPlay).setOnClickListener(v -> playText());
+        findViewById(R.id.btnPause).setOnClickListener(v -> pauseText());
+        findViewById(R.id.btnRewind).setOnClickListener(v -> Toast.makeText(this, "Rewind coming soon", Toast.LENGTH_SHORT).show());
+        findViewById(R.id.btnForward).setOnClickListener(v -> Toast.makeText(this, "Forward coming soon", Toast.LENGTH_SHORT).show());
+        
+        findViewById(R.id.btnPrevPage).setOnClickListener(v -> changePage(-1));
+        findViewById(R.id.btnNextPage).setOnClickListener(v -> changePage(1));
+    }
+
+    private void openFilePicker() {
+        Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+        intent.setType("*/*");
+        String[] mimetypes = {"application/pdf", "image/jpeg", "image/png"};
+        intent.putExtra(Intent.EXTRA_MIME_TYPES, mimetypes);
+        startActivityForResult(intent, 1001);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == 1001 && resultCode == RESULT_OK && data != null) {
+            currentDocUri = data.getData();
+            if (currentDocUri != null) {
+                String mimeType = getContentResolver().getType(currentDocUri);
+                isPdf = (mimeType != null && mimeType.equals("application/pdf"));
+                currentPage = 0;
+                processDocument();
+            }
+        }
+    }
+
+    private void processDocument() {
+        tvReaderStatus.setText("Scanning is in progress... Please wait.");
+        startScanningSound();
+        if (isPdf) {
+            extractTextFromPdf();
+        } else {
+            extractTextFromImage();
+        }
+    }
+
+    private void startScanningSound() {
+        isScanning = true;
+        new Thread(() -> {
+            while (isScanning) {
+                if(prefs.getBoolean("sound_scan_progress", true)) {
+                    toneGen.startTone(ToneGenerator.TONE_PROP_BEEP, 100); 
+                }
+                try { Thread.sleep(1000); } catch (InterruptedException e) {}
+            }
+        }).start();
+    }
+
+    private void stopScanningSound(boolean success) {
+        isScanning = false;
+        if (success) {
+            if(prefs.getBoolean("sound_scan_complete", true)) {
+                toneGen.startTone(ToneGenerator.TONE_PROP_PROMPT, 200); 
+            }
+        } else {
+            toneGen.startTone(ToneGenerator.TONE_PROP_BEEP2, 200); 
+        }
+    }
+
+    private void changePage(int offset) {
+        if (!isPdf || currentDocUri == null) {
+            Toast.makeText(this, "Page navigation is only for PDFs!", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        int newPage = currentPage + offset;
+        if (newPage >= 0 && (totalPages == 0 || newPage < totalPages)) {
+            if(prefs.getBoolean("sound_page_turn", true)) {
+                toneGen.startTone(ToneGenerator.TONE_PROP_ACK, 150); 
+            }
+            currentPage = newPage;
+            pauseText();
+            processDocument();
+        } else {
+            Toast.makeText(this, "No more pages!", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void extractTextFromImage() {
+        try {
+            InputImage image = InputImage.fromFilePath(this, currentDocUri);
+            recognizer.process(image)
+                    .addOnSuccessListener(visionText -> {
+                        extractedText = visionText.getText();
+                        tvReaderStatus.setText("Scan Complete! Ready to play.");
+                        stopScanningSound(true);
+                        if (prefs.getBoolean("reader_autostart", true)) playText();
+                    })
+                    .addOnFailureListener(e -> {
+                        tvReaderStatus.setText("Scan Failed.");
+                        stopScanningSound(false);
+                    });
+        } catch (Exception e) {
+            tvReaderStatus.setText("Error loading image.");
+            stopScanningSound(false);
+        }
+    }
+
+    private void extractTextFromPdf() {
+        new Thread(() -> {
+            try {
+                ParcelFileDescriptor fd = getContentResolver().openFileDescriptor(currentDocUri, "r");
+                if (fd != null) {
+                    PdfRenderer renderer = new PdfRenderer(fd);
+                    totalPages = renderer.getPageCount();
+                    runOnUiThread(() -> tvPageNumber.setText("Page: " + (currentPage + 1) + " / " + totalPages));
+
+                    if (totalPages > 0 && currentPage < totalPages) {
+                        PdfRenderer.Page page = renderer.openPage(currentPage);
+                        Bitmap bitmap = Bitmap.createBitmap(page.getWidth() * 2, page.getHeight() * 2, Bitmap.Config.ARGB_8888);
+                        page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
+                        page.close();
+
+                        InputImage image = InputImage.fromBitmap(bitmap, 0);
+                        runOnUiThread(() -> {
+                            recognizer.process(image)
+                                    .addOnSuccessListener(visionText -> {
+                                        extractedText = visionText.getText();
+                                        tvReaderStatus.setText("Page " + (currentPage + 1) + " Scan Complete!");
+                                        stopScanningSound(true);
+                                        if (prefs.getBoolean("reader_autostart", true)) playText();
+                                    })
+                                    .addOnFailureListener(e -> {
+                                        tvReaderStatus.setText("PDF Scan Failed.");
+                                        stopScanningSound(false);
+                                    });
+                        });
+                    }
+                    renderer.close();
+                    fd.close();
+                }
+            } catch (Exception e) {
+                runOnUiThread(() -> {
+                    tvReaderStatus.setText("Error reading PDF.");
+                    stopScanningSound(false);
+                });
+            }
+        }).start();
+    }
+
+    private void playText() {
+        if (extractedText.isEmpty()) {
+            Toast.makeText(this, "Nothing to play yet!", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (tts != null) {
+            tts.speak(extractedText, TextToSpeech.QUEUE_FLUSH, null, "SMART_READER_ID");
+            Toast.makeText(this, "Playing Document...", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void pauseText() {
+        if (tts != null && tts.isSpeaking()) {
+            tts.stop();
+            Toast.makeText(this, "Paused", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (tts != null) {
+            tts.stop();
+            tts.shutdown();
+        }
+        if (toneGen != null) {
+            toneGen.release();
+        }
+        super.onDestroy();
+    }
+}
+
+--- app/src/main/java/com/speechplus/tts/SettingsSoundActivity.java ---
+package com.speechplus.tts;
+
+import android.app.Activity;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.widget.Switch;
+
+public class SettingsSoundActivity extends Activity {
+    private SharedPreferences prefs;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_settings_sound);
+
+        prefs = getSharedPreferences("SpeechPlusPrefs", Context.MODE_PRIVATE);
+
+        // Find Switches
+        Switch switchPageTurn = findViewById(R.id.switchPageTurn);
+        Switch switchScanProgress = findViewById(R.id.switchScanProgress);
+        Switch switchScanComplete = findViewById(R.id.switchScanComplete);
+        Switch switchHaptic = findViewById(R.id.switchHaptic);
+
+        // Load Saved Settings (Default is true/ON)
+        switchPageTurn.setChecked(prefs.getBoolean("sound_page_turn", true));
+        switchScanProgress.setChecked(prefs.getBoolean("sound_scan_progress", true));
+        switchScanComplete.setChecked(prefs.getBoolean("sound_scan_complete", true));
+        switchHaptic.setChecked(prefs.getBoolean("vibration_haptic", true));
+
+        // Save Settings when changed
+        switchPageTurn.setOnCheckedChangeListener((btn, isChecked) -> prefs.edit().putBoolean("sound_page_turn", isChecked).apply());
+        switchScanProgress.setOnCheckedChangeListener((btn, isChecked) -> prefs.edit().putBoolean("sound_scan_progress", isChecked).apply());
+        switchScanComplete.setOnCheckedChangeListener((btn, isChecked) -> prefs.edit().putBoolean("sound_scan_complete", isChecked).apply());
+        switchHaptic.setOnCheckedChangeListener((btn, isChecked) -> prefs.edit().putBoolean("vibration_haptic", isChecked).apply());
+
+        // Back Button
+        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+    }
+}
+
+--- app/src/main/java/com/speechplus/tts/SettingsDisplayActivity.java ---
+package com.speechplus.tts;
+
+import android.app.Activity;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.widget.Switch;
+
+public class SettingsDisplayActivity extends Activity {
+    private SharedPreferences prefs;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_settings_display);
+
+        prefs = getSharedPreferences("SpeechPlusPrefs", Context.MODE_PRIVATE);
+
+        // Find Switches
+        Switch switchDarkMode = findViewById(R.id.switchDarkMode);
+        Switch switchKeepScreenOn = findViewById(R.id.switchKeepScreenOn);
+
+        // Load Saved Settings (Default is true/ON)
+        switchDarkMode.setChecked(prefs.getBoolean("display_dark_mode", true));
+        switchKeepScreenOn.setChecked(prefs.getBoolean("display_keep_screen_on", true));
+
+        // Save Settings when changed
+        switchDarkMode.setOnCheckedChangeListener((btn, isChecked) -> prefs.edit().putBoolean("display_dark_mode", isChecked).apply());
+        switchKeepScreenOn.setOnCheckedChangeListener((btn, isChecked) -> prefs.edit().putBoolean("display_keep_screen_on", isChecked).apply());
+
+        // Back Button
+        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+    }
+}
+
+--- app/src/main/java/com/speechplus/tts/SettingsSmartReaderActivity.java ---
+package com.speechplus.tts;
+
+import android.app.Activity;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.widget.Switch;
+
+public class SettingsSmartReaderActivity extends Activity {
+    private SharedPreferences prefs;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_settings_smart_reader);
+
+        prefs = getSharedPreferences("SpeechPlusPrefs", Context.MODE_PRIVATE);
+
+        // Find Switches
+        Switch switchBackgroundReading = findViewById(R.id.switchBackgroundReading);
+        Switch switchAutoStart = findViewById(R.id.switchAutoStart);
+
+        // Load Saved Settings (Default is true/ON)
+        switchBackgroundReading.setChecked(prefs.getBoolean("reader_background", true));
+        switchAutoStart.setChecked(prefs.getBoolean("reader_autostart", true));
+
+        // Save Settings when changed
+        switchBackgroundReading.setOnCheckedChangeListener((btn, isChecked) -> prefs.edit().putBoolean("reader_background", isChecked).apply());
+        switchAutoStart.setOnCheckedChangeListener((btn, isChecked) -> prefs.edit().putBoolean("reader_autostart", isChecked).apply());
+
+        // Back Button
+        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+    }
+}
+
+--- app/src/main/java/com/speechplus/tts/SettingsTimerBatteryActivity.java ---
+package com.speechplus.tts;
+
+import android.app.Activity;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.widget.Switch;
+
+public class SettingsTimerBatteryActivity extends Activity {
+    private SharedPreferences prefs;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_settings_timer_battery);
+
+        prefs = getSharedPreferences("SpeechPlusPrefs", Context.MODE_PRIVATE);
+
+        Switch switchSleepTimer = findViewById(R.id.switchSleepTimer);
+        Switch switchBatteryAlert = findViewById(R.id.switchBatteryAlert);
+        Switch switchAudioRouting = findViewById(R.id.switchAudioRouting);
+
+        // Load Saved Settings
+        switchSleepTimer.setChecked(prefs.getBoolean("timer_sleep", false));
+        switchBatteryAlert.setChecked(prefs.getBoolean("battery_alert", true));
+        switchAudioRouting.setChecked(prefs.getBoolean("audio_routing_media", false));
+
+        // Save Settings
+        switchSleepTimer.setOnCheckedChangeListener((btn, isChecked) -> prefs.edit().putBoolean("timer_sleep", isChecked).apply());
+        switchBatteryAlert.setOnCheckedChangeListener((btn, isChecked) -> prefs.edit().putBoolean("battery_alert", isChecked).apply());
+        switchAudioRouting.setOnCheckedChangeListener((btn, isChecked) -> prefs.edit().putBoolean("audio_routing_media", isChecked).apply());
+
+        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+    }
+}
