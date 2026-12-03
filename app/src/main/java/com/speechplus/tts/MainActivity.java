@@ -391,9 +391,9 @@ public class MainActivity extends AppCompatActivity {
         spinnerPunctuation = findViewById(R.id.spinnerPunctuation);
         spinnerNumberLang = findViewById(R.id.spinnerNumberLang);
         spinnerNumberFormat = findViewById(R.id.spinnerNumberFormat);
-        bindSpinner(spinnerPunctuation, new String[]{"None", "Some (Essential Symbols - Default)", "All Symbols"}, "punctuation_level", 1);
+        bindSpinner(spinnerPunctuation, new String[]{"None", "Some (Default)", "Most", "All"}, "punctuation_level", 1);
         bindSpinner(spinnerNumberLang, new String[]{"Default (Match Sentence Language)", "Always Primary (English)", "Always Secondary (Hindi)"}, "number_lang", 0);
-        bindSpinner(spinnerNumberFormat, new String[]{"Default (Standard Full Number)", "Digit by Digit (1 2 3)"}, "number_format", 0);
+        bindSpinner(spinnerNumberFormat, new String[]{"Default (Full Number)", "Digit by Digit (1 2 3 4)", "Pairs (12 34)", "Triplets (123 456)", "Mixed (Smart Pairs & Triplets)"}, "number_format", 0);
     }
 
     private void bindCb(int id, String key, boolean def) {

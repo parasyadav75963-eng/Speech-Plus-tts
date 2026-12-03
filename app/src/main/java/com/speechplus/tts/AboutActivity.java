@@ -62,6 +62,19 @@ public class AboutActivity extends AppCompatActivity {
         t2.setTextSize(14); t2.setTextColor(0xFF00E676); t2.setPadding(0, 6, 0, 20);
         ll.addView(t2);
 
+        TextView tvItfb = new TextView(this);
+        tvItfb.setText("About Speech Plus TTS & ITFB\n\n" +
+"Welcome to Speech Plus TTS by Interested Technology for Blind (ITFB) – The Real Game-Changer for Visually Impaired Users!\n\n" +
+"Speech Plus TTS is a high-performance Text-to-Speech engine designed for crystal-clear multi-language synthesis, ultra-fast response with TalkBack, and smart Single, Auto, and Dual language switching.\n\n" +
+"At Interested Technology for Blind, we don't just talk tech – we make tech feelable. From screen reader tricks to mind-blowing Android hacks, from accessible gaming to smart tutorials and accessible software – this is the ultimate zone for blind users who want to explore their phones beyond limits.\n\n" +
+"Our community is not just content – it's confidence, clarity, and coolness rolled into one. Whether you're a beginner or a tech ninja with no sight, here you'll find tips, apps, reviews, and tools that truly speak your language – audio!\n\n" +
+"⚡ Real tricks. 💡 Real talk. 🎧 100% Voice-Accessible.\nNo confusion. No complications. Just pure accessibility.");
+        tvItfb.setTextColor(0xFFE0E0E0);
+        tvItfb.setTextSize(14);
+        tvItfb.setLineSpacing(6f, 1f);
+        tvItfb.setPadding(0, 0, 0, 28);
+        ll.addView(tvItfb);
+
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
         lp.setMargins(0, 0, 0, 14);
 
