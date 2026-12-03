@@ -22,46 +22,40 @@ public class WelcomeActivity extends AppCompatActivity {
 
         ScrollView sv = new ScrollView(this);
         sv.setBackgroundColor(0xFF121212);
-
         LinearLayout ll = new LinearLayout(this);
         ll.setOrientation(LinearLayout.VERTICAL);
         ll.setPadding(48, 72, 48, 48);
 
         TextView t1 = new TextView(this);
         t1.setText("Welcome to Speech Plus TTS");
-        t1.setTextSize(26);
-        t1.setTextColor(0xFF00E676);
+        t1.setTextSize(26); t1.setTextColor(0xFF00E676);
         t1.setTypeface(null, android.graphics.Typeface.BOLD);
         ll.addView(t1);
 
         TextView t2 = new TextView(this);
-        t2.setText("Zero-Lag Multilingual Text-to-Speech Engine");
-        t2.setTextSize(15);
-        t2.setTextColor(0xFF80CBC4);
-        t2.setPadding(0, 10, 0, 24);
+        t2.setText("Developed by Paras Yadav | Interested Technology for Blind (ITFB)");
+        t2.setTextSize(15); t2.setTextColor(0xFF80CBC4);
+        t2.setPadding(0, 10, 0, 22);
         ll.addView(t2);
 
         TextView tInfo = new TextView(this);
         tInfo.setText(
-            "Designed for blind and visually impaired users with speed and clarity:\n\n" +
+            "Introduction & Mission:\n" +
+            "Speech Plus TTS is developed by Paras Yadav under Interested Technology for Blind (ITFB) to give blind and visually impaired users a fast, reliable, and zero-lag text-to-speech experience.\n\n" +
+            "Key Highlights:\n" +
             "• 100% Locked Accessibility Volume (Direct PCM Streaming)\n" +
-            "• Instant Multi-Language Switching (Mode 0, Mode 1 & Dual Mode)\n" +
-            "• Full A-Z Device Languages & Voice Variants\n" +
-            "• Warm-Up & Tail Guard — Zero Cut Words\n" +
-            "• Developed by Paras Yadav (Interested Technology for Blind)"
+            "• Zero-Lag Multi-Language Routing (Mode 0, Mode 1 & Dual Mode)\n" +
+            "• Full A-Z Device Languages & Custom Voice Variants\n" +
+            "• Warm-Up & Tail Silence Guard — Zero Cut Words"
         );
-        tInfo.setTextSize(15);
-        tInfo.setTextColor(0xFFE0E0E0);
-        tInfo.setLineSpacing(8f, 1f);
-        tInfo.setPadding(0, 0, 0, 36);
+        tInfo.setTextSize(15); tInfo.setTextColor(0xFFE0E0E0);
+        tInfo.setLineSpacing(8f, 1f); tInfo.setPadding(0, 0, 0, 36);
         ll.addView(tInfo);
 
         Button btnStart = new Button(this);
         btnStart.setText("OK, Let's Start");
-        btnStart.setTextSize(16);
-        btnStart.setTextColor(0xFF000000);
-        btnStart.setBackgroundColor(0xFF00E676);
-        btnStart.setPadding(32, 28, 32, 28);
+        btnStart.setTextSize(16); btnStart.setTextColor(0xFF000000);
+        btnStart.setBackgroundColor(0xFF00E676); btnStart.setPadding(32, 28, 32, 28);
         btnStart.setOnClickListener(v -> {
             SharedPreferences p = getSharedPreferences("SpeechPlusPrefs", MODE_PRIVATE);
             p.edit().putBoolean("welcome_shown", true).apply();
@@ -78,15 +72,13 @@ public class WelcomeActivity extends AppCompatActivity {
     private void playWelcomeSound() {
         new Thread(() -> {
             try {
-                int sr = 22050;
+                int sr = 22050, step = sr / 6;
                 double[] notes = {523.25, 659.25, 783.99, 1046.50};
-                int step = sr / 6;
                 short[] pcm = new short[step * notes.length];
                 for (int n = 0; n < notes.length; n++) {
                     for (int i = 0; i < step; i++) {
                         double env = Math.sin(Math.PI * i / step);
-                        double s = Math.sin(2.0 * Math.PI * notes[n] * i / sr) * env * 0.35;
-                        pcm[n * step + i] = (short) (s * Short.MAX_VALUE);
+                        pcm[n * step + i] = (short) (Math.sin(2.0 * Math.PI * notes[n] * i / sr) * env * 0.35 * Short.MAX_VALUE);
                     }
                 }
                 AudioTrack at = (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
@@ -101,10 +93,7 @@ public class WelcomeActivity extends AppCompatActivity {
                         .setTransferMode(AudioTrack.MODE_STATIC).build()
                     : new AudioTrack(AudioManager.STREAM_MUSIC, sr, AudioFormat.CHANNEL_OUT_MONO,
                         AudioFormat.ENCODING_PCM_16BIT, pcm.length * 2, AudioTrack.MODE_STATIC);
-                at.write(pcm, 0, pcm.length);
-                at.play();
-                Thread.sleep(750);
-                at.release();
+                at.write(pcm, 0, pcm.length); at.play(); Thread.sleep(750); at.release();
             } catch (Throwable ignored) {}
         }).start();
     }
