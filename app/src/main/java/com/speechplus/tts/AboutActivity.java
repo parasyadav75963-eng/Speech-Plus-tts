@@ -1,17 +1,18 @@
 package com.speechplus.tts;
 
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.ProgressDialog;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -19,272 +20,187 @@ import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLEncoder;
+import java.util.Scanner;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-public class AboutActivity extends Activity {
-
-    private void openWhatsApp(String phone, String msg) {
-        try {
-            String url = "https://api.whatsapp.com/send?phone=" + phone + "&text=" + URLEncoder.encode(msg, "UTF-8");
-            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
-        } catch (Exception e) {
-            Toast.makeText(this, "WhatsApp error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-        }
-    }
+public class AboutActivity extends AppCompatActivity {
 
     private void openUrl(String url) {
-        try {
-            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
-        } catch (Exception e) {
-            Toast.makeText(this, "Cannot open: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-        }
+        try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
+        catch (Exception e) { Toast.makeText(this, "Cannot open link", Toast.LENGTH_SHORT).show(); }
     }
 
-    private Button makeButton(String text, LinearLayout.LayoutParams lp) {
+    private void openWa(String phone, String msg) {
+        try { openUrl("https://api.whatsapp.com/send?phone=" + phone + "&text=" + URLEncoder.encode(msg, "UTF-8")); }
+        catch (Exception ignored) {}
+    }
+
+    private Button btn(String text, int bg, LinearLayout.LayoutParams lp) {
         Button b = new Button(this);
-        b.setText(text);
-        b.setLayoutParams(lp);
+        b.setText(text); b.setTextColor(0xFFFFFFFF); b.setBackgroundColor(bg);
+        b.setAllCaps(false); b.setPadding(24, 24, 24, 24); b.setLayoutParams(lp);
         return b;
     }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        ScrollView sv = new ScrollView(this);
+        sv.setBackgroundColor(0xFF121212);
+        LinearLayout ll = new LinearLayout(this);
+        ll.setOrientation(LinearLayout.VERTICAL);
+        ll.setPadding(36, 36, 36, 36);
 
-        ScrollView scrollView = new ScrollView(this);
-        LinearLayout layout = new LinearLayout(this);
-        layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setPadding(32, 32, 32, 32);
+        TextView t1 = new TextView(this);
+        t1.setText("Developer: Paras Yadav"); t1.setTextSize(22); t1.setTextColor(0xFFFFFFFF);
+        t1.setTypeface(null, android.graphics.Typeface.BOLD);
+        ll.addView(t1);
 
-        TextView tvTitle = new TextView(this);
-        tvTitle.setText("Interested Technology for Blind");
-        tvTitle.setTextSize(22);
-        tvTitle.setTypeface(null, android.graphics.Typeface.BOLD);
-        tvTitle.setTextColor(0xFFFFFFFF);
-        tvTitle.setPadding(0, 0, 0, 8);
-        layout.addView(tvTitle);
+        TextView t2 = new TextView(this);
+        t2.setText("Speech Plus TTS — Interested Technology for Blind");
+        t2.setTextSize(14); t2.setTextColor(0xFF00E676); t2.setPadding(0, 6, 0, 20);
+        ll.addView(t2);
 
-        TextView tvSubTitle = new TextView(this);
-        tvSubTitle.setText("Speech Plus TTS - Official Community & Support");
-        tvSubTitle.setTextSize(14);
-        tvSubTitle.setTextColor(0xFF00E676);
-        tvSubTitle.setPadding(0, 0, 0, 16);
-        layout.addView(tvSubTitle);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.setMargins(0, 0, 0, 14);
 
-        TextView tvDesc = new TextView(this);
-        String desc = "Welcome to Interested Technology for Blind Community – The Real Game-Changer for Visually Impaired Users!\n\n"
-                + "We don't just talk tech – we make tech *feelable*. From screen reader mastery to groundbreaking accessible tools like Speech Plus TTS, from accessible gaming to smart Android hacks – this is the ultimate empowerment zone for blind users who want to explore their technology beyond limits.\n\n"
-                + "Our community is not just a group – it's confidence, clarity, and independence rolled into one. Whether you're a beginner or a tech ninja with no sight, here you'll find genuine guidance, voice-first apps, peer support, and innovations that truly speak your language – audio!\n\n"
-                + "⚡ Real tricks. 💡 Real empowerment. 🎧 100% Voice-Accessible. No confusion. No complications. Just pure usable tech.\n\n"
-                + "Join our growing community – because *here, blindness meets brilliance!*";
-        tvDesc.setText(desc);
-        tvDesc.setTextSize(15);
-        tvDesc.setTextColor(0xFFE0E0E0);
-        tvDesc.setLineSpacing(6f, 1f);
-        tvDesc.setPadding(0, 0, 0, 24);
-        layout.addView(tvDesc);
+        Button bUpd = btn("Check for Updates", 0xFF00897B, lp);
+        bUpd.setOnClickListener(v -> checkForUpdatesDirect()); ll.addView(bUpd);
 
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        lp.setMargins(0, 0, 0, 16);
+        Button bDhwani = btn("Download Dhwani TTS App", 0xFF1E88E5, lp);
+        bDhwani.setOnClickListener(v -> openUrl("https://tinyurl.com/29eaogg2")); ll.addView(bDhwani);
 
-        // 1. Check for Updates
-        Button btnCheckUpdate = makeButton("Check for Updates", lp);
-        btnCheckUpdate.setOnClickListener(v -> checkForUpdatesDirect());
-        layout.addView(btnCheckUpdate);
+        Button bYt = btn("Visit YouTube Channel & Tutorials", 0xFF2C2C2C, lp);
+        bYt.setOnClickListener(v -> openUrl("https://www.youtube.com/@InterestedTechnologyforBlind")); ll.addView(bYt);
 
-        // 2. YouTube Channel & Tutorials
-        Button btnYt = makeButton("Visit YouTube Channel & Tutorials", lp);
-        btnYt.setOnClickListener(v -> openUrl("https://www.youtube.com/@InterestedTechnologyforBlind"));
-        layout.addView(btnYt);
+        Button bWeb = btn("Join Our Groups (Web Portal)", 0xFF2C2C2C, lp);
+        bWeb.setOnClickListener(v -> openUrl("https://react-9bhsjt.onspace.build")); ll.addView(bWeb);
 
-        // 3. Web Portal
-        Button btnPortal = makeButton("Join our groups (Web Portal)", lp);
-        btnPortal.setOnClickListener(v -> openUrl("https://react-9bhsjt.onspace.build"));
-        layout.addView(btnPortal);
+        Button bW1 = btn("Join Request (WhatsApp Support 1)", 0xFF2C2C2C, lp);
+        bW1.setOnClickListener(v -> openWa("916260503286", "Hello, I want to join Interested Technology for Blind group")); ll.addView(bW1);
 
-        // 4. Helpline 1 Join Request
-        Button btnWa1 = makeButton("Join Request (WhatsApp +916260503286)", lp);
-        btnWa1.setOnClickListener(v -> openWhatsApp("916260503286", "Hello, I want to join Interested Technology for Blind group"));
-        layout.addView(btnWa1);
+        Button bW2 = btn("Join Request (WhatsApp Support 2)", 0xFF2C2C2C, lp);
+        bW2.setOnClickListener(v -> openWa("919303472553", "Hello, I want to join Interested Technology for Blind group")); ll.addView(bW2);
 
-        // 5. Helpline 2 Join Request
-        Button btnWa2 = makeButton("Join Request (WhatsApp +919303472553)", lp);
-        btnWa2.setOnClickListener(v -> openWhatsApp("919303472553", "Hello, I want to join Interested Technology for Blind group"));
-        layout.addView(btnWa2);
+        Button bWc = btn("Follow WhatsApp Channel", 0xFF2C2C2C, lp);
+        bWc.setOnClickListener(v -> openUrl("https://whatsapp.com/channel/0029Va4fpB4GJP8PZEIV5m2e")); ll.addView(bWc);
 
-        // 6. WhatsApp Channel
-        Button btnWaChannel = makeButton("Follow WhatsApp Channel", lp);
-        btnWaChannel.setOnClickListener(v -> openUrl("https://whatsapp.com/channel/0029Va4fpB4GJP8PZEIV5m2e"));
-        layout.addView(btnWaChannel);
+        Button bTg = btn("Join Telegram Channel", 0xFF2C2C2C, lp);
+        bTg.setOnClickListener(v -> openUrl("https://t.me/interestedtechnologyforblind")); ll.addView(bTg);
 
-        // 7. Telegram Channel
-        Button btnTgChannel = makeButton("Join Telegram Channel", lp);
-        btnTgChannel.setOnClickListener(v -> openUrl("https://t.me/interestedtechnologyforblind"));
-        layout.addView(btnTgChannel);
+        Button bFb = btn("Follow on Facebook", 0xFF2C2C2C, lp);
+        bFb.setOnClickListener(v -> openUrl("https://facebook.com/Interestedtechnologyforblind")); ll.addView(bFb);
 
-        // 8. Facebook Page
-        Button btnFb = makeButton("Follow on Facebook", lp);
-        btnFb.setOnClickListener(v -> openUrl("https://facebook.com/Interestedtechnologyforblind"));
-        layout.addView(btnFb);
-
-        // 9. GitHub Repository
-        Button btnGithub = makeButton("View GitHub Repository", lp);
-        btnGithub.setOnClickListener(v -> openUrl("https://github.com/parasyadav75963-eng/Speech-Plus-tts"));
-        layout.addView(btnGithub);
-
-        // 10. Email Support
-        Button btnEmail = makeButton("Contact via Email (contact.i.t.f.b@gmail.com)", lp);
-        btnEmail.setOnClickListener(v -> {
+        Button bEm = btn("Contact Support via Email", 0xFF2C2C2C, lp);
+        bEm.setOnClickListener(v -> {
             try {
-                Intent emailIntent = new Intent(Intent.ACTION_SENDTO);
-                emailIntent.setData(Uri.parse("mailto:contact.i.t.f.b@gmail.com"));
-                emailIntent.putExtra(Intent.EXTRA_SUBJECT, "Speech Plus TTS - Community Inquiry");
-                startActivity(Intent.createChooser(emailIntent, "Send Email"));
-            } catch (Exception e) {
-                Toast.makeText(this, "Email client not available", Toast.LENGTH_SHORT).show();
-            }
+                Intent i = new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:contact.i.t.f.b@gmail.com"));
+                i.putExtra(Intent.EXTRA_SUBJECT, "Speech Plus TTS - Feedback");
+                startActivity(Intent.createChooser(i, "Send Email"));
+            } catch (Exception e) { Toast.makeText(this, "No email app found", Toast.LENGTH_SHORT).show(); }
         });
-        layout.addView(btnEmail);
+        ll.addView(bEm);
 
-        scrollView.addView(layout);
-        setContentView(scrollView);
+        sv.addView(ll);
+        setContentView(sv);
+        if (getIntent().getBooleanExtra("auto_check_update", false)) checkForUpdatesDirect();
     }
 
     private void checkForUpdatesDirect() {
-        ProgressDialog progress = new ProgressDialog(this);
-        progress.setMessage("Checking for updates...");
-        progress.setCancelable(false);
-        progress.show();
-
+        ProgressDialog p = new ProgressDialog(this);
+        p.setMessage("Checking for updates..."); p.setCancelable(false); p.show();
         new Thread(() -> {
             try {
-                URL url = new URL("https://api.github.com/repos/parasyadav75963-eng/Speech-Plus-tts/releases/latest");
-                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-                conn.setRequestMethod("GET");
-                conn.setRequestProperty("User-Agent", "SpeechPlusTTS-Updater");
-                conn.setConnectTimeout(10000);
-                conn.setReadTimeout(10000);
-
-                if (conn.getResponseCode() == 200) {
-                    InputStream in = conn.getInputStream();
-                    java.util.Scanner s = new java.util.Scanner(in).useDelimiter("\\A");
-                    String resp = s.hasNext() ? s.next() : "";
-                    JSONObject json = new JSONObject(resp);
-                    String latestTag = json.optString("tag_name", "");
-
-                    JSONArray assets = json.optJSONArray("assets");
-                    String downloadUrl = "";
-                    if (assets != null) {
-                        for (int i = 0; i < assets.length(); i++) {
-                            JSONObject asset = assets.getJSONObject(i);
-                            String name = asset.optString("name", "");
-                            if (name.endsWith(".apk")) {
-                                downloadUrl = asset.optString("browser_download_url", "");
-                                break;
+                HttpURLConnection c = (HttpURLConnection) new URL("https://api.github.com/repos/parasyadav75963-eng/Speech-Plus-tts/releases/latest").openConnection();
+                c.setRequestProperty("User-Agent", "SpeechPlusTTS");
+                c.setConnectTimeout(10000); c.setReadTimeout(10000);
+                if (c.getResponseCode() == 200) {
+                    Scanner s = new Scanner(c.getInputStream()).useDelimiter("\\A");
+                    JSONObject j = new JSONObject(s.hasNext() ? s.next() : "{}");
+                    String tag = j.optString("tag_name", "").trim();
+                    String dl = "";
+                    JSONArray a = j.optJSONArray("assets");
+                    if (a != null) {
+                        for (int i = 0; i < a.length(); i++) {
+                            if (a.getJSONObject(i).optString("name", "").endsWith(".apk")) {
+                                dl = a.getJSONObject(i).optString("browser_download_url", ""); break;
                             }
                         }
                     }
-
-                    final String finalUrl = downloadUrl;
+                    final String finalDl = dl;
                     runOnUiThread(() -> {
-                        progress.dismiss();
-                        String curVer = "1.6.0"; try { curVer = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) {} curVer = curVer.replace("v", "").trim(); String cleanTag = latestTag.replace("v", "").trim(); if (cleanTag.equals(curVer)) { new AlertDialog.Builder(AboutActivity.this).setTitle("Speech Plus TTS is Up to Date").setMessage("You are already using the latest version (v" + curVer + ").").setPositiveButton("OK", null).show(); } else if (!finalUrl.isEmpty()) {
-                            showUpdatePrompt(latestTag, finalUrl);
-                        } else {
-                            Toast.makeText(AboutActivity.this, "No APK asset found in release " + latestTag, Toast.LENGTH_SHORT).show();
-                        }
+                        p.dismiss();
+                        String cur = BuildConfig.VERSION_NAME.replace("v", "").trim();
+                        String lat = tag.replace("v", "").trim();
+                        if (lat.isEmpty() || !isNewer(lat, cur)) {
+                            new AlertDialog.Builder(this).setTitle("Up to Date")
+                                .setMessage("You are already using the latest version (v" + cur + ").")
+                                .setPositiveButton("OK", null).show();
+                        } else if (!finalDl.isEmpty()) {
+                            new AlertDialog.Builder(this).setTitle("Update Available (" + tag + ")")
+                                .setMessage("Current: v" + cur + "\nLatest: " + tag + "\n\nDownload and install now?")
+                                .setPositiveButton("Update Now", (d, w) -> downloadAndInstall(finalDl))
+                                .setNegativeButton("Later", null).show();
+                        } else Toast.makeText(this, "No APK found in " + tag, Toast.LENGTH_SHORT).show();
                     });
                 } else {
-                    int code = conn.getResponseCode();
-                    runOnUiThread(() -> {
-                        progress.dismiss();
-                        Toast.makeText(AboutActivity.this, "Update check failed: Server code " + code, Toast.LENGTH_SHORT).show();
-                    });
+                    int code = c.getResponseCode();
+                    runOnUiThread(() -> { p.dismiss(); Toast.makeText(this, "Update error: HTTP " + code, Toast.LENGTH_SHORT).show(); });
                 }
             } catch (Exception e) {
-                runOnUiThread(() -> {
-                    progress.dismiss();
-                    Toast.makeText(AboutActivity.this, "Network error checking update: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-                });
+                runOnUiThread(() -> { p.dismiss(); Toast.makeText(this, "Network error: " + e.getMessage(), Toast.LENGTH_SHORT).show(); });
             }
         }).start();
     }
 
-    private void showUpdatePrompt(String tag, String dlUrl) {
-        new AlertDialog.Builder(this)
-                .setTitle("Update Available (" + tag + ")")
-                .setMessage("A new official release is available. Download and install now?")
-                .setPositiveButton("Update Now", (d, w) -> downloadAndInstall(dlUrl))
-                .setNegativeButton("Later", null)
-                .show();
+    private boolean isNewer(String lat, String cur) {
+        try {
+            String[] l = lat.split("\\."), c = cur.split("\\.");
+            for (int i = 0; i < Math.max(l.length, c.length); i++) {
+                int lv = i < l.length ? Integer.parseInt(l[i].replaceAll("[^0-9]", "")) : 0;
+                int cv = i < c.length ? Integer.parseInt(c[i].replaceAll("[^0-9]", "")) : 0;
+                if (lv != cv) return lv > cv;
+            }
+        } catch (Exception ignored) { return !lat.equals(cur); }
+        return false;
     }
 
     private void downloadAndInstall(String dlUrl) {
-        ProgressDialog progress = new ProgressDialog(this);
-        progress.setMessage("Downloading update...");
-        progress.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);
-        progress.setIndeterminate(false);
-        progress.setMax(100);
-        progress.setCancelable(false);
-        progress.show();
-
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !getPackageManager().canRequestPackageInstalls()) {
+            Toast.makeText(this, "Allow 'Install unknown apps' for Speech Plus TTS, then retry.", Toast.LENGTH_LONG).show();
+            try { startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))); } catch (Exception ignored) {}
+            return;
+        }
+        ProgressDialog p = new ProgressDialog(this);
+        p.setMessage("Downloading update..."); p.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);
+        p.setMax(100); p.setCancelable(false); p.show();
         new Thread(() -> {
             try {
-                URL url = new URL(dlUrl);
-                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-                conn.setConnectTimeout(15000);
-                conn.setReadTimeout(30000);
-                int fileLength = conn.getContentLength();
-
-                File file = new File(getExternalFilesDir(null), "update.apk");
-                InputStream in = conn.getInputStream();
-                FileOutputStream out = new FileOutputStream(file);
-
-                byte[] buffer = new byte[8192];
-                long total = 0;
-                int count;
-                while ((count = in.read(buffer)) != -1) {
-                    total += count;
-                    if (fileLength > 0) {
-                        int progressPercent = (int) (total * 100 / fileLength);
-                        runOnUiThread(() -> progress.setProgress(progressPercent));
-                    }
-                    out.write(buffer, 0, count);
+                HttpURLConnection c = (HttpURLConnection) new URL(dlUrl).openConnection();
+                c.setInstanceFollowRedirects(true); c.setConnectTimeout(15000); c.setReadTimeout(30000);
+                int len = c.getContentLength();
+                File f = new File(getExternalFilesDir(null), "SpeechPlusTTS_update.apk");
+                InputStream in = c.getInputStream(); FileOutputStream out = new FileOutputStream(f);
+                byte[] buf = new byte[8192]; long tot = 0; int n;
+                while ((n = in.read(buf)) != -1) {
+                    tot += n; out.write(buf, 0, n);
+                    if (len > 0) { int pct = (int)(tot * 100 / len); runOnUiThread(() -> p.setProgress(pct)); }
                 }
-                out.flush();
-                out.close();
-                in.close();
-
+                out.close(); in.close();
                 runOnUiThread(() -> {
-                    progress.dismiss();
-                    installApk(file);
+                    p.dismiss();
+                    try {
+                        Intent i = new Intent(Intent.ACTION_VIEW);
+                        Uri u = Build.VERSION.SDK_INT >= Build.VERSION_CODES.N ? FileProvider.getUriForFile(this, getPackageName() + ".provider", f) : Uri.fromFile(f);
+                        i.setDataAndType(u, "application/vnd.android.package-archive");
+                        i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivity(i);
+                    } catch (Exception e) { Toast.makeText(this, "Install error: " + e.getMessage(), Toast.LENGTH_LONG).show(); }
                 });
             } catch (Exception e) {
-                runOnUiThread(() -> {
-                    progress.dismiss();
-                    Toast.makeText(AboutActivity.this, "Download failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-                });
+                runOnUiThread(() -> { p.dismiss(); Toast.makeText(this, "Download failed: " + e.getMessage(), Toast.LENGTH_SHORT).show(); });
             }
         }).start();
-    }
-
-    private void installApk(File file) {
-        try {
-            Intent intent = new Intent(Intent.ACTION_VIEW);
-            Uri apkUri;
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                apkUri = FileProvider.getUriForFile(this, getPackageName() + ".provider", file);
-                intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            } else {
-                apkUri = Uri.fromFile(file);
-            }
-            intent.setDataAndType(apkUri, "application/vnd.android.package-archive");
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            startActivity(intent);
-        } catch (Exception e) {
-            Toast.makeText(this, "Cannot install APK: " + e.getMessage(), Toast.LENGTH_LONG).show();
-        }
     }
 }

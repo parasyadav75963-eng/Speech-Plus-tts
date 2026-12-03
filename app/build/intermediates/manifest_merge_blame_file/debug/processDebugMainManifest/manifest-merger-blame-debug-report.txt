@@ -1,8 +1,8 @@
 1<?xml version="1.0" encoding="utf-8"?>
 2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
 3    package="com.speechplus.tts"
-4    android:versionCode="8"
-5    android:versionName="1.4.3" >
+4    android:versionCode="31"
+5    android:versionName="3.1.0" >
 6
 7    <uses-sdk
 8        android:minSdkVersion="21"
@@ -14,198 +14,333 @@
 12    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 12-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:6:5-79
 12-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:6:22-76
-13    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
-13-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:7:5-83
-13-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:7:22-80
-14    <uses-permission android:name="android.permission.RECORD_AUDIO" />
-14-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:8:5-71
-14-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:8:22-68
-15
-16    <queries>
-16-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:10:5-17:15
-17        <intent>
-17-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:11:9-13:18
-18            <action android:name="android.intent.action.TTS_SERVICE" />
-18-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:12:13-72
-18-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:12:21-69
-19        </intent>
-20        <intent>
-20-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:14:9-16:18
-21            <action android:name="android.speech.RecognitionService" />
-21-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:15:13-72
-21-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:15:21-69
-22        </intent>
-23    </queries>
-24
-25    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
-25-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:19:5-95
-25-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:19:22-92
-26
-27    <permission
-27-->[androidx.core:core:1.9.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/72e9f4f06b47902ca025878ae7e862af/transformed/core-1.9.0/AndroidManifest.xml:22:5-24:47
-28        android:name="com.speechplus.tts.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-28-->[androidx.core:core:1.9.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/72e9f4f06b47902ca025878ae7e862af/transformed/core-1.9.0/AndroidManifest.xml:23:9-81
-29        android:protectionLevel="signature" />
-29-->[androidx.core:core:1.9.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/72e9f4f06b47902ca025878ae7e862af/transformed/core-1.9.0/AndroidManifest.xml:24:9-44
-30
-31    <uses-permission android:name="com.speechplus.tts.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-31-->[androidx.core:core:1.9.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/72e9f4f06b47902ca025878ae7e862af/transformed/core-1.9.0/AndroidManifest.xml:26:5-97
-31-->[androidx.core:core:1.9.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/72e9f4f06b47902ca025878ae7e862af/transformed/core-1.9.0/AndroidManifest.xml:26:22-94
-32
-33    <application
-33-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:20:5-66:19
-34        android:allowBackup="true"
-34-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:21:9-35
-35        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-35-->[androidx.core:core:1.9.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/72e9f4f06b47902ca025878ae7e862af/transformed/core-1.9.0/AndroidManifest.xml:28:18-86
-36        android:debuggable="true"
-37        android:extractNativeLibs="true"
-38        android:icon="@mipmap/ic_launcher"
-38-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:22:9-43
-39        android:label="Speech Plus TTS"
-39-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:23:9-40
-40        android:roundIcon="@mipmap/ic_launcher_round"
-40-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:24:9-54
-41        android:supportsRtl="true"
-41-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:25:9-35
-42        android:theme="@style/Theme.SpeechPlusTTS" >
-42-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:26:9-51
+13    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+13-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:7:5-75
+13-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:7:22-72
+14    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+14-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:8:5-77
+14-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:8:22-74
+15    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+15-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:9:5-95
+15-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:9:22-92
+16
+17    <permission
+17-->[androidx.core:core:1.9.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/72e9f4f06b47902ca025878ae7e862af/transformed/core-1.9.0/AndroidManifest.xml:22:5-24:47
+18        android:name="com.speechplus.tts.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+18-->[androidx.core:core:1.9.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/72e9f4f06b47902ca025878ae7e862af/transformed/core-1.9.0/AndroidManifest.xml:23:9-81
+19        android:protectionLevel="signature" />
+19-->[androidx.core:core:1.9.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/72e9f4f06b47902ca025878ae7e862af/transformed/core-1.9.0/AndroidManifest.xml:24:9-44
+20
+21    <uses-permission android:name="com.speechplus.tts.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+21-->[androidx.core:core:1.9.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/72e9f4f06b47902ca025878ae7e862af/transformed/core-1.9.0/AndroidManifest.xml:26:5-97
+21-->[androidx.core:core:1.9.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/72e9f4f06b47902ca025878ae7e862af/transformed/core-1.9.0/AndroidManifest.xml:26:22-94
+22
+23    <application
+23-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:11:5-54:19
+24        android:allowBackup="true"
+24-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:12:9-35
+25        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+25-->[androidx.core:core:1.9.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/72e9f4f06b47902ca025878ae7e862af/transformed/core-1.9.0/AndroidManifest.xml:28:18-86
+26        android:debuggable="true"
+27        android:extractNativeLibs="true"
+28        android:icon="@mipmap/ic_launcher"
+28-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:13:9-43
+29        android:label="Speech Plus TTS"
+29-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:14:9-40
+30        android:roundIcon="@mipmap/ic_launcher_round"
+30-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:15:9-54
+31        android:supportsRtl="true"
+31-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:16:9-35
+32        android:theme="@style/Theme.SpeechPlusTTS" >
+32-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:17:9-51
+33        <activity
+33-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:19:9-24:20
+34            android:name="com.speechplus.tts.MainActivity"
+34-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:19:19-47
+35            android:exported="true"
+35-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:19:48-71
+36            android:label="Speech Plus TTS" >
+36-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:19:72-103
+37            <intent-filter>
+37-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:20:13-23:29
+38                <action android:name="android.intent.action.MAIN" />
+38-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:21:17-69
+38-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:21:25-66
+39
+40                <category android:name="android.intent.category.LAUNCHER" />
+40-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:22:17-77
+40-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:22:27-74
+41            </intent-filter>
+42        </activity>
 43        <activity
-43-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:28:9-36:20
-44            android:name="com.speechplus.tts.MainActivity"
-44-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:29:13-41
-45            android:exported="true"
-45-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:30:13-36
-46            android:label="Speech Plus TTS" >
-46-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:31:13-44
-47            <intent-filter>
-47-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:32:13-35:29
-48                <action android:name="android.intent.action.MAIN" />
-48-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:33:17-69
-48-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:33:25-66
-49
-50                <category android:name="android.intent.category.LAUNCHER" />
-50-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:34:17-77
-50-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:34:27-74
-51            </intent-filter>
-52        </activity>
-53        <activity
-53-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:38:9-41:58
-54            android:name="com.speechplus.tts.AboutActivity"
-54-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:39:13-42
-55            android:label="About Speech Plus"
-55-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:40:13-46
-56            android:theme="@style/Theme.SpeechPlusTTS" />
-56-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:41:13-55
-57
-58        <service
-58-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:43:9-54:19
-59            android:name="com.speechplus.tts.SpeechPlusService"
-59-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:44:13-46
-60            android:exported="true"
-60-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:46:13-36
-61            android:label="Speech Plus TTS Engine" >
-61-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:45:13-51
-62            <intent-filter>
-62-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:47:13-50:29
-63                <action android:name="android.intent.action.TTS_SERVICE" />
-63-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:12:13-72
-63-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:12:21-69
-64
-65                <category android:name="android.intent.category.DEFAULT" />
-65-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:49:17-76
-65-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:49:27-73
-66            </intent-filter>
+43-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:26:9-117
+44            android:name="com.speechplus.tts.HdVoicesActivity"
+44-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:26:19-51
+45            android:exported="false"
+45-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:26:52-76
+46            android:label="Speech Plus HD Voices" />
+46-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:26:77-114
+47        <activity
+47-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:27:9-116
+48            android:name="com.speechplus.tts.VoiceDownloadActivity"
+48-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:27:19-56
+49            android:exported="false"
+49-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:27:57-81
+50            android:label="Download Voices" />
+50-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:27:82-113
+51        <activity
+51-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:28:9-117
+52            android:name="com.speechplus.tts.UtilityToolboxActivity"
+52-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:28:19-57
+53            android:exported="false"
+53-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:28:58-82
+54            android:label="Utility Toolbox" />
+54-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:28:83-114
+55        <activity
+55-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:29:9-121
+56            android:name="com.speechplus.tts.SmartReaderActivity"
+56-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:29:19-54
+57            android:exported="false"
+57-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:29:55-79
+58            android:label="Smart Reader Dashboard" />
+58-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:29:80-118
+59        <activity
+59-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:30:9-122
+60            android:name="com.speechplus.tts.SmartImportActivity"
+60-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:30:19-54
+61            android:exported="false"
+61-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:30:55-79
+62            android:label="Import &amp; Paste Text" />
+62-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:30:80-119
+63        <activity
+63-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:31:9-110
+64            android:name="com.speechplus.tts.SmartPlayerActivity"
+64-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:31:19-54
+65            android:exported="false"
+65-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:31:55-79
+66            android:label="Now Reading" />
+66-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:31:80-107
 67
-68            <meta-data
-68-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:51:13-53:54
-69                android:name="android.speech.tts"
-69-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:52:17-50
-70                android:resource="@xml/tts_engine" />
-70-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:53:17-51
-71        </service>
-72
-73        <provider
-74            android:name="androidx.core.content.FileProvider"
-74-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:57:13-62
-75            android:authorities="com.speechplus.tts.provider"
-75-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:58:13-60
-76            android:exported="false"
-76-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:59:13-37
-77            android:grantUriPermissions="true" >
-77-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:60:13-47
-78            <meta-data
-78-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:61:13-63:58
-79                android:name="android.support.FILE_PROVIDER_PATHS"
-79-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:62:17-67
-80                android:resource="@xml/provider_paths" />
-80-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:63:17-55
-81        </provider>
-82        <provider
-82-->[androidx.emoji2:emoji2:1.2.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/e66b397a94033d12d6f850f4b8d23d24/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:24:9-32:20
-83            android:name="androidx.startup.InitializationProvider"
-83-->[androidx.emoji2:emoji2:1.2.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/e66b397a94033d12d6f850f4b8d23d24/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:25:13-67
-84            android:authorities="com.speechplus.tts.androidx-startup"
-84-->[androidx.emoji2:emoji2:1.2.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/e66b397a94033d12d6f850f4b8d23d24/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:26:13-68
-85            android:exported="false" >
-85-->[androidx.emoji2:emoji2:1.2.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/e66b397a94033d12d6f850f4b8d23d24/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:27:13-37
+68        <!-- Master Settings UI -->
+69        <activity
+69-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:34:9-124
+70            android:name="com.speechplus.tts.MasterSettingsActivity"
+70-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:34:19-57
+71            android:exported="true"
+71-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:34:58-81
+72            android:label="Master Routing Settings" />
+72-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:34:82-121
+73
+74        <!-- SYSTEM TTS ENGINE SERVICE (Crucial for TalkBack) -->
+75        <service
+75-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:37:9-49:19
+76            android:name="com.speechplus.tts.SpeechPlusTtsService"
+76-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:38:13-49
+77            android:exported="true"
+77-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:39:13-36
+78            android:label="Speech Plus Master Engine"
+78-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:40:13-54
+79            android:permission="android.permission.BIND_TEXT_TO_SPEECH" >
+79-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:41:13-72
+80            <intent-filter>
+80-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:42:13-45:29
+81                <action android:name="android.intent.action.TTS_SERVICE" />
+81-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:43:17-76
+81-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:43:25-73
+82
+83                <category android:name="android.intent.category.DEFAULT" />
+83-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:44:17-76
+83-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:44:27-73
+84            </intent-filter>
+85
 86            <meta-data
-86-->[androidx.emoji2:emoji2:1.2.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/e66b397a94033d12d6f850f4b8d23d24/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:29:13-31:52
-87                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-87-->[androidx.emoji2:emoji2:1.2.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/e66b397a94033d12d6f850f4b8d23d24/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:30:17-75
-88                android:value="androidx.startup" />
-88-->[androidx.emoji2:emoji2:1.2.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/e66b397a94033d12d6f850f4b8d23d24/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:31:17-49
-89            <meta-data
-89-->[androidx.lifecycle:lifecycle-process:2.6.1] /data/data/com.termux/files/home/.gradle/caches/transforms-3/49ce0c0cc02c5df12997f084ebd83d0e/transformed/jetified-lifecycle-process-2.6.1/AndroidManifest.xml:29:13-31:52
-90                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-90-->[androidx.lifecycle:lifecycle-process:2.6.1] /data/data/com.termux/files/home/.gradle/caches/transforms-3/49ce0c0cc02c5df12997f084ebd83d0e/transformed/jetified-lifecycle-process-2.6.1/AndroidManifest.xml:30:17-78
-91                android:value="androidx.startup" />
-91-->[androidx.lifecycle:lifecycle-process:2.6.1] /data/data/com.termux/files/home/.gradle/caches/transforms-3/49ce0c0cc02c5df12997f084ebd83d0e/transformed/jetified-lifecycle-process-2.6.1/AndroidManifest.xml:31:17-49
-92            <meta-data
-92-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
-93                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-93-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:30:17-85
-94                android:value="androidx.startup" />
-94-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:31:17-49
-95        </provider>
-96
-97        <receiver
-97-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:34:9-52:20
-98            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-98-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:35:13-76
-99            android:directBootAware="false"
-99-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:36:13-44
-100            android:enabled="true"
-100-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:37:13-35
-101            android:exported="true"
-101-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:38:13-36
-102            android:permission="android.permission.DUMP" >
-102-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:39:13-57
-103            <intent-filter>
-103-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:40:13-42:29
-104                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-104-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:41:17-91
-104-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:41:25-88
-105            </intent-filter>
-106            <intent-filter>
-106-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:43:13-45:29
-107                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-107-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:44:17-85
-107-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:44:25-82
-108            </intent-filter>
-109            <intent-filter>
-109-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:46:13-48:29
-110                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-110-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:47:17-88
-110-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:47:25-85
-111            </intent-filter>
-112            <intent-filter>
-112-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:49:13-51:29
-113                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-113-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
-113-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:50:25-92
-114            </intent-filter>
-115        </receiver>
-116    </application>
-117
-118</manifest>
+86-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:46:13-48:54
+87                android:name="android.speech.tts"
+87-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:47:17-50
+88                android:resource="@xml/tts_engine" />
+88-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:48:17-51
+89        </service>
+90
+91        <activity
+91-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:51:9-85
+92            android:name="com.speechplus.tts.LanguageFilterActivity"
+92-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:51:19-57
+93            android:exported="false" />
+93-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:51:58-82
+94        <activity
+94-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:52:9-82
+95            android:name="com.speechplus.tts.VoiceMatrixActivity"
+95-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:52:19-54
+96            android:exported="false" />
+96-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:52:55-79
+97        <activity
+97-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:53:9-83
+98            android:name="com.speechplus.tts.SmartRoutingActivity"
+98-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:53:19-55
+99            android:exported="false" />
+99-->/data/data/com.termux/files/home/SpeechPlusTTS/app/src/main/AndroidManifest.xml:53:56-80
+100
+101        <service
+101-->[com.google.mlkit:language-id:17.0.5] /data/data/com.termux/files/home/.gradle/caches/transforms-3/94001232e3d06c0c5b6825b4b840089b/transformed/jetified-language-id-17.0.5/AndroidManifest.xml:8:9-14:19
+102            android:name="com.google.mlkit.common.internal.MlKitComponentDiscoveryService"
+102-->[com.google.mlkit:language-id:17.0.5] /data/data/com.termux/files/home/.gradle/caches/transforms-3/94001232e3d06c0c5b6825b4b840089b/transformed/jetified-language-id-17.0.5/AndroidManifest.xml:9:13-91
+103            android:directBootAware="true"
+103-->[com.google.mlkit:common:18.11.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/685943434ed7be8451bbd24765081b28/transformed/jetified-common-18.11.0/AndroidManifest.xml:17:13-43
+104            android:exported="false" >
+104-->[com.google.mlkit:language-id:17.0.5] /data/data/com.termux/files/home/.gradle/caches/transforms-3/94001232e3d06c0c5b6825b4b840089b/transformed/jetified-language-id-17.0.5/AndroidManifest.xml:10:13-37
+105            <meta-data
+105-->[com.google.mlkit:language-id:17.0.5] /data/data/com.termux/files/home/.gradle/caches/transforms-3/94001232e3d06c0c5b6825b4b840089b/transformed/jetified-language-id-17.0.5/AndroidManifest.xml:11:13-13:85
+106                android:name="com.google.firebase.components:com.google.mlkit.nl.languageid.bundled.internal.ThickLanguageIdRegistrar"
+106-->[com.google.mlkit:language-id:17.0.5] /data/data/com.termux/files/home/.gradle/caches/transforms-3/94001232e3d06c0c5b6825b4b840089b/transformed/jetified-language-id-17.0.5/AndroidManifest.xml:12:17-135
+107                android:value="com.google.firebase.components.ComponentRegistrar" />
+107-->[com.google.mlkit:language-id:17.0.5] /data/data/com.termux/files/home/.gradle/caches/transforms-3/94001232e3d06c0c5b6825b4b840089b/transformed/jetified-language-id-17.0.5/AndroidManifest.xml:13:17-82
+108            <meta-data
+108-->[com.google.mlkit:language-id-common:16.1.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/9e5ac8b65d2919e22fe6b4403971bc39/transformed/jetified-language-id-common-16.1.0/AndroidManifest.xml:26:13-28:85
+109                android:name="com.google.firebase.components:com.google.mlkit.nl.languageid.internal.LanguageIdRegistrar"
+109-->[com.google.mlkit:language-id-common:16.1.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/9e5ac8b65d2919e22fe6b4403971bc39/transformed/jetified-language-id-common-16.1.0/AndroidManifest.xml:27:17-122
+110                android:value="com.google.firebase.components.ComponentRegistrar" />
+110-->[com.google.mlkit:language-id-common:16.1.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/9e5ac8b65d2919e22fe6b4403971bc39/transformed/jetified-language-id-common-16.1.0/AndroidManifest.xml:28:17-82
+111            <meta-data
+111-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/0987b46e8bb3c04b419ea47a93c6e811/transformed/jetified-play-services-mlkit-text-recognition-common-19.1.0/AndroidManifest.xml:12:13-14:85
+112                android:name="com.google.firebase.components:com.google.mlkit.vision.text.internal.TextRegistrar"
+112-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/0987b46e8bb3c04b419ea47a93c6e811/transformed/jetified-play-services-mlkit-text-recognition-common-19.1.0/AndroidManifest.xml:13:17-114
+113                android:value="com.google.firebase.components.ComponentRegistrar" />
+113-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/0987b46e8bb3c04b419ea47a93c6e811/transformed/jetified-play-services-mlkit-text-recognition-common-19.1.0/AndroidManifest.xml:14:17-82
+114            <meta-data
+114-->[com.google.mlkit:vision-common:17.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34021560cb58e7dcf99dd506fd11d5e0/transformed/jetified-vision-common-17.3.0/AndroidManifest.xml:12:13-14:85
+115                android:name="com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar"
+115-->[com.google.mlkit:vision-common:17.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34021560cb58e7dcf99dd506fd11d5e0/transformed/jetified-vision-common-17.3.0/AndroidManifest.xml:13:17-124
+116                android:value="com.google.firebase.components.ComponentRegistrar" />
+116-->[com.google.mlkit:vision-common:17.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34021560cb58e7dcf99dd506fd11d5e0/transformed/jetified-vision-common-17.3.0/AndroidManifest.xml:14:17-82
+117            <meta-data
+117-->[com.google.mlkit:common:18.11.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/685943434ed7be8451bbd24765081b28/transformed/jetified-common-18.11.0/AndroidManifest.xml:20:13-22:85
+118                android:name="com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar"
+118-->[com.google.mlkit:common:18.11.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/685943434ed7be8451bbd24765081b28/transformed/jetified-common-18.11.0/AndroidManifest.xml:21:17-120
+119                android:value="com.google.firebase.components.ComponentRegistrar" />
+119-->[com.google.mlkit:common:18.11.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/685943434ed7be8451bbd24765081b28/transformed/jetified-common-18.11.0/AndroidManifest.xml:22:17-82
+120        </service>
+121
+122        <provider
+122-->[com.google.mlkit:common:18.11.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/685943434ed7be8451bbd24765081b28/transformed/jetified-common-18.11.0/AndroidManifest.xml:9:9-13:38
+123            android:name="com.google.mlkit.common.internal.MlKitInitProvider"
+123-->[com.google.mlkit:common:18.11.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/685943434ed7be8451bbd24765081b28/transformed/jetified-common-18.11.0/AndroidManifest.xml:10:13-78
+124            android:authorities="com.speechplus.tts.mlkitinitprovider"
+124-->[com.google.mlkit:common:18.11.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/685943434ed7be8451bbd24765081b28/transformed/jetified-common-18.11.0/AndroidManifest.xml:11:13-69
+125            android:exported="false"
+125-->[com.google.mlkit:common:18.11.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/685943434ed7be8451bbd24765081b28/transformed/jetified-common-18.11.0/AndroidManifest.xml:12:13-37
+126            android:initOrder="99" />
+126-->[com.google.mlkit:common:18.11.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/685943434ed7be8451bbd24765081b28/transformed/jetified-common-18.11.0/AndroidManifest.xml:13:13-35
+127
+128        <activity
+128-->[com.google.android.gms:play-services-base:18.5.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/c943b5a298debae6d3bc053fe8091ca2/transformed/jetified-play-services-base-18.5.0/AndroidManifest.xml:5:9-173
+129            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+129-->[com.google.android.gms:play-services-base:18.5.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/c943b5a298debae6d3bc053fe8091ca2/transformed/jetified-play-services-base-18.5.0/AndroidManifest.xml:5:19-85
+130            android:exported="false"
+130-->[com.google.android.gms:play-services-base:18.5.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/c943b5a298debae6d3bc053fe8091ca2/transformed/jetified-play-services-base-18.5.0/AndroidManifest.xml:5:146-170
+131            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+131-->[com.google.android.gms:play-services-base:18.5.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/c943b5a298debae6d3bc053fe8091ca2/transformed/jetified-play-services-base-18.5.0/AndroidManifest.xml:5:86-145
+132
+133        <meta-data
+133-->[com.google.android.gms:play-services-basement:18.4.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/dc89ffa4793c008e2cf9be8f6c256a19/transformed/jetified-play-services-basement-18.4.0/AndroidManifest.xml:6:9-122
+134            android:name="com.google.android.gms.version"
+134-->[com.google.android.gms:play-services-basement:18.4.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/dc89ffa4793c008e2cf9be8f6c256a19/transformed/jetified-play-services-basement-18.4.0/AndroidManifest.xml:6:20-65
+135            android:value="@integer/google_play_services_version" />
+135-->[com.google.android.gms:play-services-basement:18.4.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/dc89ffa4793c008e2cf9be8f6c256a19/transformed/jetified-play-services-basement-18.4.0/AndroidManifest.xml:6:66-119
+136
+137        <provider
+137-->[androidx.emoji2:emoji2:1.2.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/e66b397a94033d12d6f850f4b8d23d24/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:24:9-32:20
+138            android:name="androidx.startup.InitializationProvider"
+138-->[androidx.emoji2:emoji2:1.2.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/e66b397a94033d12d6f850f4b8d23d24/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:25:13-67
+139            android:authorities="com.speechplus.tts.androidx-startup"
+139-->[androidx.emoji2:emoji2:1.2.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/e66b397a94033d12d6f850f4b8d23d24/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:26:13-68
+140            android:exported="false" >
+140-->[androidx.emoji2:emoji2:1.2.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/e66b397a94033d12d6f850f4b8d23d24/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:27:13-37
+141            <meta-data
+141-->[androidx.emoji2:emoji2:1.2.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/e66b397a94033d12d6f850f4b8d23d24/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:29:13-31:52
+142                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+142-->[androidx.emoji2:emoji2:1.2.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/e66b397a94033d12d6f850f4b8d23d24/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:30:17-75
+143                android:value="androidx.startup" />
+143-->[androidx.emoji2:emoji2:1.2.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/e66b397a94033d12d6f850f4b8d23d24/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:31:17-49
+144            <meta-data
+144-->[androidx.lifecycle:lifecycle-process:2.6.1] /data/data/com.termux/files/home/.gradle/caches/transforms-3/49ce0c0cc02c5df12997f084ebd83d0e/transformed/jetified-lifecycle-process-2.6.1/AndroidManifest.xml:29:13-31:52
+145                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+145-->[androidx.lifecycle:lifecycle-process:2.6.1] /data/data/com.termux/files/home/.gradle/caches/transforms-3/49ce0c0cc02c5df12997f084ebd83d0e/transformed/jetified-lifecycle-process-2.6.1/AndroidManifest.xml:30:17-78
+146                android:value="androidx.startup" />
+146-->[androidx.lifecycle:lifecycle-process:2.6.1] /data/data/com.termux/files/home/.gradle/caches/transforms-3/49ce0c0cc02c5df12997f084ebd83d0e/transformed/jetified-lifecycle-process-2.6.1/AndroidManifest.xml:31:17-49
+147            <meta-data
+147-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
+148                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+148-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:30:17-85
+149                android:value="androidx.startup" />
+149-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:31:17-49
+150        </provider>
+151
+152        <service
+152-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /data/data/com.termux/files/home/.gradle/caches/transforms-3/80bcab0f8b306d15a2e69e64ceabd8cc/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:29:9-35:19
+153            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+153-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /data/data/com.termux/files/home/.gradle/caches/transforms-3/80bcab0f8b306d15a2e69e64ceabd8cc/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:30:13-103
+154            android:exported="false" >
+154-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /data/data/com.termux/files/home/.gradle/caches/transforms-3/80bcab0f8b306d15a2e69e64ceabd8cc/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:31:13-37
+155            <meta-data
+155-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /data/data/com.termux/files/home/.gradle/caches/transforms-3/80bcab0f8b306d15a2e69e64ceabd8cc/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:32:13-34:39
+156                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+156-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /data/data/com.termux/files/home/.gradle/caches/transforms-3/80bcab0f8b306d15a2e69e64ceabd8cc/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:33:17-94
+157                android:value="cct" />
+157-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /data/data/com.termux/files/home/.gradle/caches/transforms-3/80bcab0f8b306d15a2e69e64ceabd8cc/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:34:17-36
+158        </service>
+159        <service
+159-->[com.google.android.datatransport:transport-runtime:2.2.6] /data/data/com.termux/files/home/.gradle/caches/transforms-3/ea29393d7390a43f182468ef8ecff7c0/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:26:9-30:19
+160            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+160-->[com.google.android.datatransport:transport-runtime:2.2.6] /data/data/com.termux/files/home/.gradle/caches/transforms-3/ea29393d7390a43f182468ef8ecff7c0/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:27:13-117
+161            android:exported="false"
+161-->[com.google.android.datatransport:transport-runtime:2.2.6] /data/data/com.termux/files/home/.gradle/caches/transforms-3/ea29393d7390a43f182468ef8ecff7c0/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:28:13-37
+162            android:permission="android.permission.BIND_JOB_SERVICE" >
+162-->[com.google.android.datatransport:transport-runtime:2.2.6] /data/data/com.termux/files/home/.gradle/caches/transforms-3/ea29393d7390a43f182468ef8ecff7c0/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:29:13-69
+163        </service>
+164
+165        <receiver
+165-->[com.google.android.datatransport:transport-runtime:2.2.6] /data/data/com.termux/files/home/.gradle/caches/transforms-3/ea29393d7390a43f182468ef8ecff7c0/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:32:9-34:40
+166            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+166-->[com.google.android.datatransport:transport-runtime:2.2.6] /data/data/com.termux/files/home/.gradle/caches/transforms-3/ea29393d7390a43f182468ef8ecff7c0/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:33:13-132
+167            android:exported="false" />
+167-->[com.google.android.datatransport:transport-runtime:2.2.6] /data/data/com.termux/files/home/.gradle/caches/transforms-3/ea29393d7390a43f182468ef8ecff7c0/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:34:13-37
+168        <receiver
+168-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:34:9-52:20
+169            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+169-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:35:13-76
+170            android:directBootAware="false"
+170-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:36:13-44
+171            android:enabled="true"
+171-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:37:13-35
+172            android:exported="true"
+172-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:38:13-36
+173            android:permission="android.permission.DUMP" >
+173-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:39:13-57
+174            <intent-filter>
+174-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:40:13-42:29
+175                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+175-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:41:17-91
+175-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:41:25-88
+176            </intent-filter>
+177            <intent-filter>
+177-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:43:13-45:29
+178                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+178-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:44:17-85
+178-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:44:25-82
+179            </intent-filter>
+180            <intent-filter>
+180-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:46:13-48:29
+181                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+181-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:47:17-88
+181-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:47:25-85
+182            </intent-filter>
+183            <intent-filter>
+183-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:49:13-51:29
+184                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+184-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
+184-->[androidx.profileinstaller:profileinstaller:1.3.0] /data/data/com.termux/files/home/.gradle/caches/transforms-3/34ee38fcd8f300af75aba9750eb5eee6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:50:25-92
+185            </intent-filter>
+186        </receiver>
+187    </application>
+188
+189</manifest>

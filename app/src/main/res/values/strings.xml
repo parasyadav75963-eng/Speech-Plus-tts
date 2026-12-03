@@ -1,17 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Speech Plus TTS</string>
-    
-    <!-- Tabs Short Information -->
-    <string name="desc_tab_home">Home Tab. Manage your text to audio generator and smart announcer settings here.</string>
-    <string name="desc_tab_modes">Modes Tab. Select your preferred TTS engine mode, including zero latency fast mode.</string>
-    <string name="desc_tab_languages">Languages Tab. Select and manage your preferred TTS languages.</string>
-    <string name="desc_tab_voices">Voices Tab. Customize speech rate, pitch, volume and test voice variants.</string>
-    <string name="desc_tab_advanced">Advanced Tab. Configure advanced settings, number formatting and battery optimizations.</string>
-    <string name="desc_tab_more">More Tab. View app information, access system TTS settings, and contact the developer.</string>
-    
-    <!-- Smart Announcer Strings -->
-    <string name="battery_low_warning">Your battery power is empty, please charge it.</string>
-    <string name="charger_plugged_in">Charger plugged in.</string>
-    <string name="charger_unplugged">Charger unplugged.</string>
+    <string name="desc_tab_modes">Modes Tab. Select operating mode and default engines.</string>
+    <string name="desc_tab_languages">Languages Tab. Enable or disable languages for automatic routing.</string>
+    <string name="desc_tab_voices">Voices Tab. Map engines, voice variants, rate, pitch and volume per language.</string>
+    <string name="desc_tab_advanced">Advanced Tab. Configure accessibility stream, punctuation, number reading and battery settings.</string>
+    <string name="desc_tab_more">More Tab. Open system TTS settings, check updates and view app info.</string>
 </resources>

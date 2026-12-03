@@ -27,33 +27,37 @@ jobs:
         with:
           gradle-version: '8.4'
 
-      - name: Build Debug APK
+      - name: Extract Version Name
+        id: ver
+        run: |
+          V=$(grep -E 'versionName' app/build.gradle | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/')
+          echo "version=$V" >> $GITHUB_OUTPUT
+          echo "Detected Version: $V"
+
+      - name: Build Release APK
         run: gradle assembleRelease --no-daemon
 
       - name: Prepare APK
         run: |
-          cp app/build/outputs/apk/release/app-release.apk SpeechPlusTTS-v1.5.4.apk
+          cp app/build/outputs/apk/release/app-release.apk "SpeechPlusTTS-v${{ steps.ver.outputs.version }}.apk"
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SpeechPlusTTS-v1.5.4-APK
-          path: SpeechPlusTTS-v1.5.4.apk
+          name: "SpeechPlusTTS-v${{ steps.ver.outputs.version }}-APK"
+          path: "SpeechPlusTTS-v${{ steps.ver.outputs.version }}.apk"
 
       - name: Create or Update GitHub Release
         uses: softprops/action-gh-release@v2
-        if: startsWith(github.ref, 'refs/tags/') || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
         with:
-          tag_name: v1.5.4
-          name: "Speech Plus TTS v1.5.4"
+          tag_name: "v${{ steps.ver.outputs.version }}"
+          name: "Speech Plus TTS v${{ steps.ver.outputs.version }}"
           body: |
-            ### Speech Plus TTS v1.5.4 Official Release
-            - **Zero-Lag TalkBack Navigation:** Swapped to instant QUEUE_FLUSH with hard cut-off on swipe to eliminate audio delay.
-            - **Auto-TTS Target Language Routing:** Pure Latin/English routed to Primary engine; Regional scripts (Devanagari, Hindi, Urdu, etc.) automatically routed to Secondary engine.
-            - **Force Speech Rate & Pitch:** Added dedicated persistent checkboxes to enforce custom speech rate and pitch across all apps.
-            - **Amplify Volume & Audio Stream Routing:** Enhanced audio loudness and direct routing between Media and Accessibility streams.
-            - **Official Community & Support:** Added active WhatsApp helplines (+916260503286, +919303472553), Web Portal, and community links in About page.
-            - **In-App Direct Updater:** Seamlessly check for updates and install the latest APK directly from the app interface.
-          files: SpeechPlusTTS-v1.5.4.apk
+            ### Speech Plus TTS v${{ steps.ver.outputs.version }} Official Release
+            - **Direct PCM Accessibility Streaming:** 100% locked to Android Accessibility Volume with zero legacy-engine crashes (Eloquence, Vocalizer, SmartVoice, Google).
+            - **Ultra-Fast Smart Multi-Language Routing:** Seamless Mode 0, Mode 1, and Mode 2 chunking with instant swipe cutoff.
+            - **Per-Language Voice Matrix:** Real installed engine scanner, voice variants, rate, pitch, volume, and live test.
+            - **Clean Focused UI:** Removed non-TTS bloat, added punctuation and number reading controls, and working in-app updater.
+          files: "SpeechPlusTTS-v${{ steps.ver.outputs.version }}.apk"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

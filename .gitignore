@@ -1,3 +1,15 @@
 .gradle/
 build/
 local.properties
+DhwaniTTS/
+piper-kotlin/
+*_audit.txt
+full_app_code.txt
+Full_App_Code.txt
+my_latest_code.txt
+build.log
+error_log.txt
+fix_*
+patch.sh
+phase2_*
+apply_v144_fixes.sh

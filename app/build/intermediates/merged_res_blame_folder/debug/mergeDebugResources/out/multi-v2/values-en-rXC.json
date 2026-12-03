@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.speechplus.tts.app-mergeDebugResources-29:/values-en-rXC/values-en-rXC.xml",
+            "outputFile": "com.speechplus.tts.app-mergeDebugResources-31:/values-en-rXC/values-en-rXC.xml",
             "map": [
                 {
                     "source": "/data/data/com.termux/files/home/.gradle/caches/transforms-3/7c67a307a3a3796ce4c5437df08d3c96/transformed/appcompat-1.6.1/res/values-en-rXC/values-en-rXC.xml",

@@ -1,9 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string-array name="call_formats">
+        <item>Name only</item>
+        <item>Incoming call from [Name]</item>
+    </string-array>
+    <string-array name="call_repeats">
+        <item>Once</item>
+        <item>Twice</item>
+        <item>Continuously</item>
+    </string-array>
+    <string-array name="time_intervals">
+        <item>10 Minutes</item>
+        <item>20 Minutes</item>
+        <item>25 Minutes</item>
+        <item>35 Minutes</item>
+        <item>45 Minutes</item>
+        <item>1 Hour</item>
+    </string-array>
+    <string-array name="time_intervals_values">
+        <item>10</item>
+        <item>20</item>
+        <item>25</item>
+        <item>35</item>
+        <item>45</item>
+        <item>60</item>
+    </string-array>
     <color name="purple_500">#6200EE</color>
     <color name="purple_700">#3700B3</color>
     <color name="teal_200">#03DAC5</color>
-    <string name="app_name">Speech Plus TTS Engine</string>
+    <string name="app_name">Speech Plus TTS</string>
+    <string name="battery_low_warning">Your battery power is empty, please charge it.</string>
+    <string name="charger_plugged_in">Charger plugged in.</string>
+    <string name="charger_unplugged">Charger unplugged.</string>
+    <string name="desc_tab_advanced">Advanced Tab. Configure advanced settings, number formatting and battery optimizations.</string>
+    <string name="desc_tab_home">Home Tab. Manage your text to audio generator and smart announcer settings here.</string>
+    <string name="desc_tab_languages">Languages Tab. Select and manage your preferred TTS languages.</string>
+    <string name="desc_tab_modes">Modes Tab. Select your preferred TTS engine mode, including zero latency fast mode.</string>
+    <string name="desc_tab_more">More Tab. View app information, access system TTS settings, and contact the developer.</string>
+    <string name="desc_tab_voices">Voices Tab. Customize speech rate, pitch, volume and test voice variants.</string>
     <style name="Theme.SpeechPlusTTS" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
         <item name="colorPrimary">@color/purple_500</item>
         <item name="colorPrimaryVariant">@color/purple_700</item>

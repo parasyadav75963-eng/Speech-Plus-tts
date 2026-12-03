@@ -1,170 +1,293 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#121212">
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#121212">
 
-<!-- Header Layout -->
-<LinearLayout android:id="@+id/headerLayout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentTop="true" android:orientation="horizontal" android:padding="16dp" android:background="#1E1E1E" android:gravity="center_vertical">
-    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Speech Plus TTS" android:textColor="#00E676" android:textSize="22sp" android:textStyle="bold"/>
-    <ImageButton android:id="@+id/btnNotificationCenter" android:layout_width="48dp" android:layout_height="48dp" android:src="@android:drawable/ic_popup_reminder" android:tint="#00E676" android:background="?attr/selectableItemBackground"/>
-</LinearLayout>
-
-<!-- Bottom Tabs -->
-<HorizontalScrollView android:id="@+id/bottomTabs" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:background="#2C2C2C" android:scrollbars="none">
-    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="4dp">
-        <Button android:id="@+id/btnTabHome" android:text="HOME" android:layout_width="wrap_content" android:layout_height="wrap_content" android:backgroundTint="#00E676" android:textColor="#FFFFFF" android:layout_marginEnd="4dp"/>
-        <Button android:id="@+id/btnTabModes" android:text="MODES" android:layout_width="wrap_content" android:layout_height="wrap_content" android:backgroundTint="#455A64" android:textColor="#B0BEC5" android:layout_marginEnd="4dp"/>
-        <Button android:id="@+id/btnTabLanguages" android:text="LANGUAGES" android:layout_width="wrap_content" android:layout_height="wrap_content" android:backgroundTint="#455A64" android:textColor="#B0BEC5" android:layout_marginEnd="4dp"/>
-        <Button android:id="@+id/btnTabVoices" android:text="VOICES" android:layout_width="wrap_content" android:layout_height="wrap_content" android:backgroundTint="#455A64" android:textColor="#B0BEC5" android:layout_marginEnd="4dp"/>
-        <Button android:id="@+id/btnTabAdvanced" android:text="ADVANCED" android:layout_width="wrap_content" android:layout_height="wrap_content" android:backgroundTint="#455A64" android:textColor="#B0BEC5" android:layout_marginEnd="4dp"/>
-        <Button android:id="@+id/btnTabMore" android:text="MORE" android:layout_width="wrap_content" android:layout_height="wrap_content" android:backgroundTint="#455A64" android:textColor="#B0BEC5"/>
+    <LinearLayout android:id="@+id/topHeader" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="vertical"
+        android:background="#1A1A1A" android:padding="12dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="Speech Plus TTS"
+                android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" />
+            <ImageButton android:id="@+id/btnNotifications" android:layout_width="44dp"
+                android:layout_height="44dp" android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Notifications" android:src="@drawable/ic_bell" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="46dp"
+            android:layout_marginTop="8dp" android:background="#262626"
+            android:gravity="center_vertical" android:orientation="horizontal"
+            android:paddingStart="12dp" android:paddingEnd="6dp">
+            <EditText android:id="@+id/etSearch" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:hint="Search languages, settings..." android:singleLine="true"
+                android:textColor="#FFFFFF" android:textColorHint="#9E9E9E" android:textSize="15sp" />
+            <ImageButton android:id="@+id/btnClearSearch" android:layout_width="38dp"
+                android:layout_height="38dp" android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Clear search" android:src="@drawable/ic_clear"
+                android:visibility="gone" />
+            <ImageButton android:id="@+id/btnVoiceSearch" android:layout_width="40dp"
+                android:layout_height="40dp" android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Voice search" android:src="@drawable/ic_mic" />
+        </LinearLayout>
     </LinearLayout>
-</HorizontalScrollView>
 
-<!-- Main Frame for Tabs -->
-<FrameLayout android:id="@+id/mainFrame" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@id/headerLayout" android:layout_above="@id/bottomTabs">
+    <FrameLayout android:id="@+id/tabContainer" android:layout_width="match_parent"
+        android:layout_height="match_parent" android:layout_below="@id/topHeader"
+        android:layout_above="@id/bottomNavigation">
 
-    <!-- 1. HOME TAB (New Dashboard) -->
-    <ScrollView android:id="@+id/tabHome" android:layout_width="match_parent" android:layout_height="match_parent">
-        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:gravity="center">
-            <ImageView android:layout_width="100dp" android:layout_height="100dp" android:src="@mipmap/ic_launcher" android:layout_marginTop="24dp" android:layout_marginBottom="32dp"/>
-            <Button android:id="@+id/btnCardTextToAudio" android:text="TEXT-TO-AUDIO GENERATOR" android:layout_width="match_parent" android:layout_height="70dp" android:layout_marginBottom="16dp" android:backgroundTint="#00E676" android:textColor="#121212" android:textSize="16sp" android:textStyle="bold"/>
-            <Button android:id="@+id/btnCardSmartReader" android:text="SMART READER (PDF &amp; IMAGE)" android:layout_width="match_parent" android:layout_height="70dp" android:layout_marginBottom="16dp" android:backgroundTint="#82B1FF" android:textColor="#121212" android:textSize="16sp" android:textStyle="bold"/>
-            <Button android:id="@+id/btnCardUtility" android:text="UTILITY TOOLBOX (ANNOUNCERS)" android:layout_width="match_parent" android:layout_height="70dp" android:layout_marginBottom="16dp" android:backgroundTint="#FFCA28" android:textColor="#121212" android:textSize="16sp" android:textStyle="bold"/>
-            <Button android:id="@+id/btnCardNativeVoices" android:text="SPEECH PLUS HD VOICES" android:layout_width="match_parent" android:layout_height="70dp" android:backgroundTint="#FF5252" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold"/>
-        </LinearLayout>
-    </ScrollView>
-
-    <!-- ================= 2. MODES TAB (Auto TTS Style) ================= -->
-    <ScrollView android:id="@+id/tabModes" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
-        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp">
-            <TextView android:text="Modes" android:textColor="#82B1FF" android:textSize="18sp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8dp"/>
-            <RadioGroup android:id="@+id/radioGroupModes" android:layout_width="match_parent" android:layout_height="wrap_content">
-                <RadioButton android:id="@+id/radioModeNone" android:text="None\nDisable language detection." android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingBottom="8dp"/>
-                <RadioButton android:id="@+id/radioModeAuto" android:text="Auto language detect\nWhole-sentence language recognition. Reads text by most appropriated language." android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingBottom="8dp"/>
-                <RadioButton android:id="@+id/radioModeDual" android:text="Dual languages\nReads Latin words by English, others by user-specified language." android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingBottom="8dp"/>
-                <RadioButton android:id="@+id/radioModeMixed" android:text="Mixed mode\nSplits text into Latin and non-Latin segments, detects and reads each by the most appropriate language." android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingBottom="8dp"/>
-                <RadioButton android:id="@+id/radioModeMulti" android:text="Multilingual mode (experimental)\nSplits text into per-language segments, detects and reads each." android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingBottom="16dp"/>
-            </RadioGroup>
-            
-            <TextView android:text="Mode Settings" android:textColor="#82B1FF" android:textSize="18sp" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="#1E1E1E" android:padding="8dp"/>
-            <TextView android:text="Preferred language for Latin text" android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
-            <Spinner android:id="@+id/spinnerLatinLang" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#FFFFFF"/>
-            <TextView android:text="Preferred language for non-Latin text" android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
-            <Spinner android:id="@+id/spinnerNonLatinLang" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#FFFFFF"/>
-            <TextView android:text="Select language for reading numbers:" android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
-            <Spinner android:id="@+id/spinnerNumberLang" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#FFFFFF"/>
-            <TextView android:text="Select language for reading punctuations:" android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
-            <Spinner android:id="@+id/spinnerPunctuationLang" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#FFFFFF"/>
-            <TextView android:text="Select language for reading emojis:" android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
-            <Spinner android:id="@+id/spinnerEmojiLang" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#FFFFFF"/>
-            
-            <TextView android:text="Other options" android:textColor="#B0BEC5" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"/>
-            <CheckBox android:id="@+id/chkMultiLocaleSpans" android:text="Supports multilingual text with locale spans" android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-        </LinearLayout>
-    </ScrollView>
-
-    <!-- ================= 3. LANGUAGES TAB (Auto TTS Style) ================= -->
-    <ScrollView android:id="@+id/tabLanguages" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
-        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
-            <TextView android:text="Languages" android:textColor="#82B1FF" android:textSize="18sp" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:background="#1E1E1E"/>
-            <TextView android:text="Select languages you want to work with.\nNote: This list only includes languages supported by TTS engines on your device." android:textColor="#B0BEC5" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp"/>
-            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="16dp" android:gravity="center">
-                <Button android:id="@+id/btnSelectAllLangs" android:text="SELECT ALL" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:backgroundTint="#424242" android:textColor="#FFFFFF"/>
-                <Button android:id="@+id/btnClearAllLangs" android:text="CLEAR ALL" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:backgroundTint="#424242" android:textColor="#FFFFFF"/>
-                <Button android:id="@+id/btnShowSelectedLangs" android:text="SHOW SELECTED" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:backgroundTint="#424242" android:textColor="#FFFFFF"/>
+        <ScrollView android:id="@+id/scrollModes" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:padding="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Speech Operating Mode" android:textColor="#00E676"
+                    android:textSize="17sp" android:textStyle="bold" android:layout_marginBottom="8dp" />
+                <RadioGroup android:id="@+id/rgMode" android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <RadioButton android:id="@+id/rbModeSingle" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:padding="8dp"
+                        android:text="Mode 0: Single Engine Mode" android:textColor="#FFFFFF" android:textSize="15sp" />
+                    <RadioButton android:id="@+id/rbModeAuto" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:padding="8dp"
+                        android:text="Mode 1: Auto Detect Language Mode" android:textColor="#FFFFFF" android:textSize="15sp" />
+                    <RadioButton android:id="@+id/rbModeDual" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:padding="8dp"
+                        android:text="Mode 2: Mixed Regional / Dual Mode" android:textColor="#FFFFFF" android:textSize="15sp" />
+                </RadioGroup>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" android:text="Primary Engine (English / Default)"
+                    android:textColor="#00E676" android:textSize="15sp" android:textStyle="bold" />
+                <Spinner android:id="@+id/spinnerPrimaryEngine" android:layout_width="match_parent"
+                    android:layout_height="48dp" android:layout_marginTop="6dp"
+                    android:background="#262626" android:padding="8dp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp" android:text="Secondary Engine (Hindi / Regional Scripts)"
+                    android:textColor="#00E676" android:textSize="15sp" android:textStyle="bold" />
+                <Spinner android:id="@+id/spinnerSecondaryEngine" android:layout_width="match_parent"
+                    android:layout_height="48dp" android:layout_marginTop="6dp"
+                    android:background="#262626" android:padding="8dp" />
+                <Button android:id="@+id/btnQuickTest" android:layout_width="match_parent"
+                    android:layout_height="50dp" android:layout_marginTop="20dp"
+                    android:backgroundTint="#6200EE" android:text="TEST SPEECH ENGINE"
+                    android:textColor="#FFFFFF" android:textStyle="bold" />
             </LinearLayout>
-            <EditText android:id="@+id/edtSearchLang" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Search..." android:textColor="#FFFFFF" android:textColorHint="#AAAAAA" android:layout_margin="16dp" android:drawableStart="@android:drawable/ic_menu_search"/>
-            <LinearLayout android:id="@+id/layoutLanguagesList" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="16dp"/>
-        </LinearLayout>
-    </ScrollView>
+        </ScrollView>
 
-    <!-- ================= 4. VOICES TAB (Auto TTS Style) ================= -->
-    <ScrollView android:id="@+id/tabVoices" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
-        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp">
-            <TextView android:text="Voices" android:textColor="#82B1FF" android:textSize="18sp" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="#1E1E1E" android:padding="8dp"/>
-            <TextView android:text="Choose an installed voice for each language.\nTip: To avoid switching delays, we recommend assigning only one engine per language." android:textColor="#B0BEC5" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
-            
-            <TextView android:text="Select language" android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"/>
-            <Spinner android:id="@+id/spinnerVoiceLanguage" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#FFFFFF"/>
-            <TextView android:text="Choose a voice for language" android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
-            <Spinner android:id="@+id/spinnerVoiceEngine" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#FFFFFF"/>
-            <TextView android:text="Choose a variant for voice" android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
-            <Spinner android:id="@+id/spinnerVoiceVariant" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#FFFFFF"/>
-            
-            <Button android:id="@+id/btnTestVoiceSingle" android:text="TEST" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:backgroundTint="#424242" android:textColor="#B0BEC5"/>
-            
-            <TextView android:text="Speed" android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:layout_marginTop="8dp"/>
-            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
-                <Button android:id="@+id/btnSpeedMinus" android:text="-" android:layout_width="48dp" android:layout_height="wrap_content" android:backgroundTint="#424242"/>
-                <SeekBar android:id="@+id/seekVoiceRate" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:progress="50" android:progressTint="#80CBC4" android:thumbTint="#80CBC4"/>
-                <Button android:id="@+id/btnSpeedPlus" android:text="+" android:layout_width="48dp" android:layout_height="wrap_content" android:backgroundTint="#424242"/>
+        <ScrollView android:id="@+id/scrollLanguages" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:padding="16dp" android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Supported Global Languages (A-Z)" android:textColor="#00E676"
+                    android:textSize="17sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" android:layout_marginBottom="12dp"
+                    android:text="Enable or disable languages for automatic routing."
+                    android:textColor="#BDBDBD" android:textSize="13sp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="12dp">
+                    <Button android:id="@+id/btnSelectAllLang" android:layout_width="0dp"
+                        android:layout_height="46dp" android:layout_weight="1" android:layout_marginEnd="6dp"
+                        android:backgroundTint="#6200EE" android:text="SELECT ALL" android:textColor="#FFFFFF" />
+                    <Button android:id="@+id/btnClearAllLang" android:layout_width="0dp"
+                        android:layout_height="46dp" android:layout_weight="1" android:layout_marginStart="6dp"
+                        android:backgroundTint="#424242" android:text="DESELECT ALL" android:textColor="#FFFFFF" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/llLanguagesContainer" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:orientation="vertical" />
             </LinearLayout>
-            
-            <TextView android:text="Volume" android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:layout_marginTop="8dp"/>
-            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
-                <Button android:id="@+id/btnVolMinus" android:text="-" android:layout_width="48dp" android:layout_height="wrap_content" android:backgroundTint="#424242"/>
-                <SeekBar android:id="@+id/seekVoiceVolume" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:progress="100" android:progressTint="#80CBC4" android:thumbTint="#80CBC4"/>
-                <Button android:id="@+id/btnVolPlus" android:text="+" android:layout_width="48dp" android:layout_height="wrap_content" android:backgroundTint="#424242"/>
+        </ScrollView>
+
+        <ScrollView android:id="@+id/scrollVoices" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:padding="16dp" android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="1. Select Language (A-Z)" android:textColor="#00E676"
+                    android:textSize="15sp" android:textStyle="bold" />
+                <Spinner android:id="@+id/spinnerVoiceLang" android:layout_width="match_parent"
+                    android:layout_height="48dp" android:layout_marginTop="6dp"
+                    android:background="#262626" android:padding="8dp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:text="2. Select TTS Engine"
+                    android:textColor="#00E676" android:textSize="15sp" android:textStyle="bold" />
+                <Spinner android:id="@+id/spinnerVoiceEngine" android:layout_width="match_parent"
+                    android:layout_height="48dp" android:layout_marginTop="6dp"
+                    android:background="#262626" android:padding="8dp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:text="3. Select Voice Variant"
+                    android:textColor="#00E676" android:textSize="15sp" android:textStyle="bold" />
+                <Spinner android:id="@+id/spinnerVoiceVariant" android:layout_width="match_parent"
+                    android:layout_height="48dp" android:layout_marginTop="6dp"
+                    android:background="#262626" android:padding="8dp" />
+                <TextView android:id="@+id/tvRateLabel" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_marginTop="14dp"
+                    android:text="Speech Rate: 1.00x" android:textColor="#FFFFFF" android:textSize="14sp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center_vertical" android:orientation="horizontal">
+                    <Button android:id="@+id/btnRateMinus" android:layout_width="48dp"
+                        android:layout_height="42dp" android:backgroundTint="#6200EE"
+                        android:contentDescription="Decrease speech rate" android:text="-" android:textColor="#FFFFFF" />
+                    <SeekBar android:id="@+id/seekRate" android:layout_width="0dp"
+                        android:layout_height="wrap_content" android:layout_weight="1"
+                        android:max="75" android:progress="15" />
+                    <Button android:id="@+id/btnRatePlus" android:layout_width="48dp"
+                        android:layout_height="42dp" android:backgroundTint="#6200EE"
+                        android:contentDescription="Increase speech rate" android:text="+" android:textColor="#FFFFFF" />
+                </LinearLayout>
+                <TextView android:id="@+id/tvPitchLabel" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_marginTop="10dp"
+                    android:text="Speech Pitch: 1.00x" android:textColor="#FFFFFF" android:textSize="14sp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center_vertical" android:orientation="horizontal">
+                    <Button android:id="@+id/btnPitchMinus" android:layout_width="48dp"
+                        android:layout_height="42dp" android:backgroundTint="#6200EE"
+                        android:contentDescription="Decrease speech pitch" android:text="-" android:textColor="#FFFFFF" />
+                    <SeekBar android:id="@+id/seekPitch" android:layout_width="0dp"
+                        android:layout_height="wrap_content" android:layout_weight="1"
+                        android:max="35" android:progress="15" />
+                    <Button android:id="@+id/btnPitchPlus" android:layout_width="48dp"
+                        android:layout_height="42dp" android:backgroundTint="#6200EE"
+                        android:contentDescription="Increase speech pitch" android:text="+" android:textColor="#FFFFFF" />
+                </LinearLayout>
+                <TextView android:id="@+id/tvVolLabel" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_marginTop="10dp"
+                    android:text="Voice Volume: 100%" android:textColor="#FFFFFF" android:textSize="14sp" />
+                <SeekBar android:id="@+id/seekVolume" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:max="100" android:progress="100" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:orientation="horizontal">
+                    <Button android:id="@+id/btnTestVoice" android:layout_width="0dp"
+                        android:layout_height="46dp" android:layout_weight="1" android:layout_marginEnd="6dp"
+                        android:backgroundTint="#6200EE" android:text="TEST VOICE" android:textColor="#FFFFFF" />
+                    <Button android:id="@+id/btnResetVoice" android:layout_width="0dp"
+                        android:layout_height="46dp" android:layout_weight="1" android:layout_marginStart="6dp"
+                        android:backgroundTint="#424242" android:text="DEFAULT" android:textColor="#FFFFFF" />
+                </LinearLayout>
+                <Button android:id="@+id/btnSaveVoice" android:layout_width="match_parent"
+                    android:layout_height="48dp" android:layout_marginTop="10dp"
+                    android:backgroundTint="#00C853" android:text="SAVE SETTINGS FOR THIS LANGUAGE"
+                    android:textColor="#000000" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" android:text="Configured Language Mappings"
+                    android:textColor="#00E676" android:textSize="15sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvConfiguredMappings" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                    android:background="#1E1E1E" android:padding="12dp"
+                    android:text="No custom language mappings saved yet."
+                    android:textColor="#E0E0E0" android:textSize="13sp" />
             </LinearLayout>
+        </ScrollView>
 
-            <TextView android:text="Pitch" android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:layout_marginTop="8dp"/>
-            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
-                <Button android:id="@+id/btnPitchMinus" android:text="-" android:layout_width="48dp" android:layout_height="wrap_content" android:backgroundTint="#424242"/>
-                <SeekBar android:id="@+id/seekVoicePitch" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:progress="50" android:progressTint="#80CBC4" android:thumbTint="#80CBC4"/>
-                <Button android:id="@+id/btnPitchPlus" android:text="+" android:layout_width="48dp" android:layout_height="wrap_content" android:backgroundTint="#424242"/>
+        <ScrollView android:id="@+id/scrollAdvanced" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:padding="16dp" android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:background="#1B3A2A" android:padding="12dp" android:layout_marginBottom="12dp"
+                    android:text="Audio Volume Lock: Direct PCM Streaming is ALWAYS ACTIVE — output is 100% locked to Android Accessibility Volume."
+                    android:textColor="#A5D6A7" android:textSize="13sp" />
+                <CheckBox android:id="@+id/cbForceRate" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:padding="6dp"
+                    android:text="Force App Rate (Override Screen Reader Speed)" android:textColor="#FFFFFF" />
+                <CheckBox android:id="@+id/cbForcePitch" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:padding="6dp"
+                    android:text="Force App Pitch (Override Screen Reader Pitch)" android:textColor="#FFFFFF" />
+                <CheckBox android:id="@+id/cbVolumeBoost" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:padding="6dp"
+                    android:text="Volume Amplification (Boost Quiet Voices)" android:textColor="#FFFFFF" />
+                <CheckBox android:id="@+id/cbKeepAlive" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:padding="6dp"
+                    android:text="Keep Engines Always Warm (Zero Cold-Start Lag)" android:textColor="#FFFFFF" />
+                <CheckBox android:id="@+id/cbWarmupGuard" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:padding="6dp"
+                    android:text="Warm-Up &amp; Tail Silence Guard (Prevent Cut Words)" android:textColor="#FFFFFF" />
+                <CheckBox android:id="@+id/cbLegacySafe" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:padding="6dp"
+                    android:text="Legacy Engine Safe Mode (Fix Eloquence/Vocalizer Cutoff)" android:textColor="#FFFFFF" />
+                <Button android:id="@+id/btnBatteryUnrestricted" android:layout_width="match_parent"
+                    android:layout_height="48dp" android:layout_marginTop="12dp" android:layout_marginBottom="16dp"
+                    android:backgroundTint="#6200EE" android:text="REQUEST BATTERY UNRESTRICTED"
+                    android:textColor="#FFFFFF" android:textSize="13sp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:background="#1E1E1E" android:orientation="vertical" android:padding="12dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Punctuation &amp; Symbols Level" android:textColor="#00E676"
+                        android:textSize="14sp" android:textStyle="bold" />
+                    <Spinner android:id="@+id/spinnerPunctuation" android:layout_width="match_parent"
+                        android:layout_height="46dp" android:layout_marginTop="4dp"
+                        android:layout_marginBottom="12dp" android:background="#2A2A2A" android:padding="6dp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Number Reading Language" android:textColor="#00E676"
+                        android:textSize="14sp" android:textStyle="bold" />
+                    <Spinner android:id="@+id/spinnerNumberLang" android:layout_width="match_parent"
+                        android:layout_height="46dp" android:layout_marginTop="4dp"
+                        android:layout_marginBottom="12dp" android:background="#2A2A2A" android:padding="6dp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Number Reading Format" android:textColor="#00E676"
+                        android:textSize="14sp" android:textStyle="bold" />
+                    <Spinner android:id="@+id/spinnerNumberFormat" android:layout_width="match_parent"
+                        android:layout_height="46dp" android:layout_marginTop="4dp"
+                        android:background="#2A2A2A" android:padding="6dp" />
+                </LinearLayout>
             </LinearLayout>
-            
-            <Button android:id="@+id/btnDefaultVoice" android:text="DEFAULT" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:layout_marginTop="16dp" android:backgroundTint="#424242" android:textColor="#FFFFFF"/>
-            
-            <TextView android:text="Experimental" android:textColor="#82B1FF" android:textSize="18sp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp"/>
-            <CheckBox android:id="@+id/chkDedicatedEngines" android:text="Dedicated engines\nOnly use this option if you have a dedicated TTS engine for each voice..." android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-        </LinearLayout>
-    </ScrollView>
+        </ScrollView>
 
-    <!-- ================= 5. ADVANCED TAB (Auto TTS Style) ================= -->
-    <ScrollView android:id="@+id/tabAdvanced" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
-        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp">
-            <TextView android:text="Text-to-Speech Settings" android:textColor="#82B1FF" android:textSize="18sp" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="#1E1E1E" android:padding="8dp"/>
-            <Button android:id="@+id/btnOpenSystemTts" android:text="TTS SETTINGS" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:backgroundTint="#424242" android:textColor="#FFFFFF"/>
-            <TextView android:text="Open the system Text-to-Speech (TTS) settings screen" android:textColor="#B0BEC5" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp"/>
-            
-            <TextView android:text="Advanced Synthesis Options" android:textColor="#82B1FF" android:textSize="18sp" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="#1E1E1E" android:padding="8dp"/>
-            <TextView android:text="On certain devices, the accessibility audio stream is strictly restricted..." android:textColor="#B0BEC5" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
-            <CheckBox android:id="@+id/chkRemoveAudioAttr" android:text="Remove audio attributes from synthesis request.\nStrip audio attributes when sending synthesis requests to third-party TTS engines." android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
-            <CheckBox android:id="@+id/chkForceA11yStream" android:text="Force to use audio accessibility stream\nRoute TTS audio output through the accessibility audio stream." android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
-            
-            <TextView android:text="Keep-alive Mode" android:textColor="#82B1FF" android:textSize="18sp" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="#1E1E1E" android:padding="8dp" android:layout_marginTop="16dp"/>
-            <CheckBox android:id="@+id/chkKeepAlive" android:text="Keep alive\nEnabling this option prevents interruptions to third-party TTS engines." android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
-            
-            <TextView android:text="Persistence Options" android:textColor="#82B1FF" android:textSize="18sp" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="#1E1E1E" android:padding="8dp" android:layout_marginTop="16dp"/>
-            <CheckBox android:id="@+id/chkPersistentNotif" android:text="Show persistent notification\nUse a foreground service and to keep Auto TTS running during battery optimization or screen-off states." android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
-            <Button android:id="@+id/btnDisableBatteryOpt" android:text="DISABLE BATTERY OPTIMIZATION" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#424242" android:textColor="#FFFFFF" android:layout_marginTop="8dp"/>
-            <TextView android:text="Request battery optimization exemptions for both Auto TTS and all associated third-party TTS engines..." android:textColor="#B0BEC5" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-            
-            <TextView android:text="Language Detection Options" android:textColor="#82B1FF" android:textSize="18sp" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="#1E1E1E" android:padding="8dp" android:layout_marginTop="16dp"/>
-            <CheckBox android:id="@+id/chkDisableAdvLangDetect" android:text="Disable advanced language detection\nTurn off advanced language detection for better performance." android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
-            <CheckBox android:id="@+id/chkQuickCharRead" android:text="Quick character read\nReads a single character based on the preferred language in the mode settings." android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
-            <CheckBox android:id="@+id/chkReadPunctuationFlow" android:text="Read punctuation in flow with text" android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
-        </LinearLayout>
-    </ScrollView>
+        <ScrollView android:id="@+id/scrollMore" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:padding="16dp" android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="System &amp; Quick Actions" android:textColor="#00E676"
+                    android:textSize="16sp" android:textStyle="bold" android:layout_marginBottom="10dp" />
+                <Button android:id="@+id/btnOpenTtsSettings" android:layout_width="match_parent"
+                    android:layout_height="48dp" android:layout_marginBottom="10dp"
+                    android:backgroundTint="#6200EE" android:text="OPEN ANDROID TEXT-TO-SPEECH SETTINGS"
+                    android:textColor="#FFFFFF" />
+                <Button android:id="@+id/btnCheckUpdatesMain" android:layout_width="match_parent"
+                    android:layout_height="48dp" android:layout_marginBottom="10dp"
+                    android:backgroundTint="#00897B" android:text="CHECK FOR UPDATES" android:textColor="#FFFFFF" />
+                <Button android:id="@+id/btnOpenCommunity" android:layout_width="match_parent"
+                    android:layout_height="48dp" android:layout_marginBottom="18dp"
+                    android:backgroundTint="#6200EE" android:text="OPEN COMMUNITY &amp; HELP DESK"
+                    android:textColor="#FFFFFF" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="About Developer: Paras Yadav" android:textColor="#00E676"
+                    android:textSize="16sp" android:textStyle="bold" android:layout_marginBottom="10dp" />
+                <Button android:id="@+id/btnToggleAppInfo" android:layout_width="match_parent"
+                    android:layout_height="48dp" android:layout_marginBottom="10dp"
+                    android:backgroundTint="#00897B" android:text="APP INFO (VERSION, MISSION &amp; FEATURES)"
+                    android:textColor="#FFFFFF" />
+                <LinearLayout android:id="@+id/llAppInfoCard" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:background="#1E1E1E"
+                    android:orientation="vertical" android:padding="14dp" android:layout_marginBottom="12dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="App Info - Speech Plus TTS" android:textColor="#00E676"
+                        android:textSize="16sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/tvAppVersionInfo" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                        android:textColor="#E0E0E0" android:textSize="14sp" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="Core Features:\n• Ultra-Fast Zero-Lag Direct PCM Audio Streaming\n• 100% Locked Accessibility Volume Output\n• Smart Dual &amp; Auto Multi-Language TTS Switching\n• Custom Punctuation, Number Language &amp; Digit Format\n• Warm-Up &amp; Tail Silence Guard for Short Words"
+                        android:textColor="#BDBDBD" android:textSize="13sp" android:lineSpacingExtra="4dp" />
+                </LinearLayout>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Developer: Paras Yadav. Speech Plus TTS."
+                    android:textColor="#9E9E9E" android:textSize="13sp" />
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
 
-    <!-- ================= 6. MORE TAB (100% Original & Safe) ================= -->
-    <ScrollView android:id="@+id/tabMore" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
-        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp">
-            <ImageView android:layout_width="100dp" android:layout_height="100dp" android:src="@mipmap/ic_launcher" android:layout_gravity="center" android:layout_marginBottom="16dp"/>
-            <TextView android:text="Speech Plus TTS" android:textColor="#FFFFFF" android:textSize="24sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"/>
-            <TextView android:text="Version 4.0.0 (Stable)" android:textColor="#00E676" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:layout_marginBottom="24dp"/>
-            
-            <TextView android:text="System Controls" android:textColor="#B0BEC5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" android:textSize="14sp"/>
-            <Button android:id="@+id/btnOpenSystemTtsMore" android:text="OPEN DEVICE TTS SETTINGS" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:backgroundTint="#6200EE"/>
-            
-            <TextView android:text="App Information" android:textColor="#B0BEC5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" android:textSize="14sp" android:layout_marginTop="24dp"/>
-            <Button android:id="@+id/btnOpenAboutPage" android:text="ABOUT SPEECH PLUS TTS" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
-            
-            <TextView android:text="Support &amp; Community" android:textColor="#B0BEC5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" android:textSize="14sp" android:layout_marginTop="24dp"/>
-            <Button android:id="@+id/btnJoinCommunity" android:text="JOIN ITFB COMMUNITY" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:backgroundTint="#455A64" android:textColor="#FFFFFF"/>
-            <Button android:id="@+id/btnContactUs" android:text="CONTACT DEVELOPER" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:backgroundTint="#455A64" android:textColor="#FFFFFF"/>
-        </LinearLayout>
-    </ScrollView>
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigation" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_alignParentBottom="true"
+        android:background="#1E1E1E" app:itemIconTint="@color/bottom_nav_color_selector"
+        app:itemTextColor="@color/bottom_nav_color_selector" app:labelVisibilityMode="labeled"
+        app:menu="@menu/bottom_nav_menu" />
 
-</FrameLayout>
 </RelativeLayout>

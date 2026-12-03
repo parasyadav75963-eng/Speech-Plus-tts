@@ -4,49 +4,54 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <queries>
+        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
+        <intent><action android:name="android.speech.RecognitionService" /></intent>
+    </queries>
 
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
-        android:label="Speech Plus TTS"
+        android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.SpeechPlusTTS">
-        
-        <activity android:name=".MainActivity" android:exported="true" android:label="Speech Plus TTS">
+
+        <activity android:name=".MainActivity" android:exported="true" android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".HdVoicesActivity" android:exported="false" android:label="Speech Plus HD Voices" />
-        <activity android:name=".VoiceDownloadActivity" android:exported="false" android:label="Download Voices" />
-        <activity android:name=".UtilityToolboxActivity" android:exported="false" android:label="Utility Toolbox" />
-        <activity android:name=".SmartReaderActivity" android:exported="false" android:label="Smart Reader Dashboard" />
-        <activity android:name=".SmartImportActivity" android:exported="false" android:label="Import &amp; Paste Text" />
-        <activity android:name=".SmartPlayerActivity" android:exported="false" android:label="Now Reading" />
-        
-        <!-- Master Settings UI -->
-        <activity android:name=".MasterSettingsActivity" android:exported="true" android:label="Master Routing Settings" />
+        <activity android:name=".WelcomeActivity" android:exported="false" android:label="Welcome" />
+        <activity android:name=".AboutActivity" android:exported="false" android:label="Community &amp; Support" />
 
-        <!-- SYSTEM TTS ENGINE SERVICE (Crucial for TalkBack) -->
-        <service
-            android:name=".SpeechPlusTtsService"
-            android:exported="true"
-            android:label="Speech Plus Master Engine"
-            android:permission="android.permission.BIND_TEXT_TO_SPEECH">
+        <service android:name=".SpeechPlusTtsService" android:exported="true"
+            android:label="Speech Plus TTS" android:permission="android.permission.BIND_TEXT_TO_SPEECH">
             <intent-filter>
                 <action android:name="android.intent.action.TTS_SERVICE" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
-            <meta-data
-                android:name="android.speech.tts"
-                android:resource="@xml/tts_engine" />
+            <meta-data android:name="android.speech.tts" android:resource="@xml/tts_engine" />
         </service>
+
+        <service android:name=".MyFirebaseMessagingService" android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <provider android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/provider_paths" />
+        </provider>
 
     </application>
 </manifest>

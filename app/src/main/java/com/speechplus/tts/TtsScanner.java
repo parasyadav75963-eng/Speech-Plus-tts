@@ -1,31 +1,42 @@
 package com.speechplus.tts;
 
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.speech.tts.TextToSpeech;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class TtsScanner {
-    
-    // यह फंक्शन फोन के सारे इंजनों को स्कैन करेगा
-    public static List<TextToSpeech.EngineInfo> getAvailableEngines(Context context) {
-        // हम चुपचाप बैकग्राउंड में एक टेम्पररी TTS ऑब्जेक्ट बनाकर इंजनों की लिस्ट निकालेंगे
-        TextToSpeech tempTts = new TextToSpeech(context, status -> {});
-        List<TextToSpeech.EngineInfo> allEngines = tempTts.getEngines();
-        List<TextToSpeech.EngineInfo> realEngines = new ArrayList<>();
-        
-        if (allEngines != null) {
-            for (TextToSpeech.EngineInfo engine : allEngines) {
-                // मास्टर स्ट्रोक: अगर इंजन का नाम हमारा अपना पैकेज नेम है, तो उसे लिस्ट में मत जोड़ो!
-                if (!engine.name.equals(context.getPackageName())) {
-                    realEngines.add(engine);
+    public static class EngineItem {
+        public final String packageName, label;
+        public EngineItem(String p, String l) { packageName = p; label = l; }
+        @Override public String toString() { return label; }
+    }
+
+    public static List<EngineItem> getInstalledEngines(Context ctx) {
+        List<EngineItem> list = new ArrayList<>();
+        Set<String> seen = new HashSet<>();
+        String self = ctx.getPackageName();
+        try {
+            PackageManager pm = ctx.getPackageManager();
+            List<ResolveInfo> res = pm.queryIntentServices(new Intent(TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE), 0);
+            if (res != null) {
+                for (ResolveInfo ri : res) {
+                    if (ri.serviceInfo == null) continue;
+                    String pkg = ri.serviceInfo.packageName;
+                    if (pkg == null || pkg.equals(self) || seen.contains(pkg)) continue;
+                    seen.add(pkg);
+                    CharSequence cs = ri.loadLabel(pm);
+                    list.add(new EngineItem(pkg, (cs != null && cs.length() > 0) ? cs.toString().trim() : pkg));
                 }
             }
-        }
-        
-        // स्कैनिंग के तुरंत बाद टेम्पररी TTS को बंद कर देंगे ताकि बैटरी और मेमोरी बचे
-        tempTts.shutdown();
-        
-        return realEngines;
+        } catch (Throwable ignored) {}
+        Collections.sort(list, (a, b) -> a.label.compareToIgnoreCase(b.label));
+        return list;
     }
 }

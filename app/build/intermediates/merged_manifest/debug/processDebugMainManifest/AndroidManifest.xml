@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.speechplus.tts"
-    android:versionCode="8"
-    android:versionName="1.4.3" >
+    android:versionCode="31"
+    android:versionName="3.1.0" >
 
     <uses-sdk
         android:minSdkVersion="21"
@@ -10,18 +10,8 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
-    <uses-permission android:name="android.permission.RECORD_AUDIO" />
-
-    <queries>
-        <intent>
-            <action android:name="android.intent.action.TTS_SERVICE" />
-        </intent>
-        <intent>
-            <action android:name="android.speech.RecognitionService" />
-        </intent>
-    </queries>
-
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <permission
@@ -51,14 +41,42 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="com.speechplus.tts.AboutActivity"
-            android:label="About Speech Plus"
-            android:theme="@style/Theme.SpeechPlusTTS" />
+            android:name="com.speechplus.tts.HdVoicesActivity"
+            android:exported="false"
+            android:label="Speech Plus HD Voices" />
+        <activity
+            android:name="com.speechplus.tts.VoiceDownloadActivity"
+            android:exported="false"
+            android:label="Download Voices" />
+        <activity
+            android:name="com.speechplus.tts.UtilityToolboxActivity"
+            android:exported="false"
+            android:label="Utility Toolbox" />
+        <activity
+            android:name="com.speechplus.tts.SmartReaderActivity"
+            android:exported="false"
+            android:label="Smart Reader Dashboard" />
+        <activity
+            android:name="com.speechplus.tts.SmartImportActivity"
+            android:exported="false"
+            android:label="Import &amp; Paste Text" />
+        <activity
+            android:name="com.speechplus.tts.SmartPlayerActivity"
+            android:exported="false"
+            android:label="Now Reading" />
 
-        <service
-            android:name="com.speechplus.tts.SpeechPlusService"
+        <!-- Master Settings UI -->
+        <activity
+            android:name="com.speechplus.tts.MasterSettingsActivity"
             android:exported="true"
-            android:label="Speech Plus TTS Engine" >
+            android:label="Master Routing Settings" />
+
+        <!-- SYSTEM TTS ENGINE SERVICE (Crucial for TalkBack) -->
+        <service
+            android:name="com.speechplus.tts.SpeechPlusTtsService"
+            android:exported="true"
+            android:label="Speech Plus Master Engine"
+            android:permission="android.permission.BIND_TEXT_TO_SPEECH" >
             <intent-filter>
                 <action android:name="android.intent.action.TTS_SERVICE" />
 
@@ -70,15 +88,52 @@
                 android:resource="@xml/tts_engine" />
         </service>
 
-        <provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="com.speechplus.tts.provider"
-            android:exported="false"
-            android:grantUriPermissions="true" >
+        <activity
+            android:name="com.speechplus.tts.LanguageFilterActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.speechplus.tts.VoiceMatrixActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.speechplus.tts.SmartRoutingActivity"
+            android:exported="false" />
+
+        <service
+            android:name="com.google.mlkit.common.internal.MlKitComponentDiscoveryService"
+            android:directBootAware="true"
+            android:exported="false" >
             <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/provider_paths" />
-        </provider>
+                android:name="com.google.firebase.components:com.google.mlkit.nl.languageid.bundled.internal.ThickLanguageIdRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar" />
+            <meta-data
+                android:name="com.google.firebase.components:com.google.mlkit.nl.languageid.internal.LanguageIdRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar" />
+            <meta-data
+                android:name="com.google.firebase.components:com.google.mlkit.vision.text.internal.TextRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar" />
+            <meta-data
+                android:name="com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar" />
+            <meta-data
+                android:name="com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar" />
+        </service>
+
+        <provider
+            android:name="com.google.mlkit.common.internal.MlKitInitProvider"
+            android:authorities="com.speechplus.tts.mlkitinitprovider"
+            android:exported="false"
+            android:initOrder="99" />
+
+        <activity
+            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version" />
+
         <provider
             android:name="androidx.startup.InitializationProvider"
             android:authorities="com.speechplus.tts.androidx-startup"
@@ -94,6 +149,22 @@
                 android:value="androidx.startup" />
         </provider>
 
+        <service
+            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+            android:exported="false" >
+            <meta-data
+                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+                android:value="cct" />
+        </service>
+        <service
+            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" >
+        </service>
+
+        <receiver
+            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+            android:exported="false" />
         <receiver
             android:name="androidx.profileinstaller.ProfileInstallReceiver"
             android:directBootAware="false"
