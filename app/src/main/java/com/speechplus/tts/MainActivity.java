@@ -5,6 +5,9 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Build;
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import com.google.firebase.messaging.FirebaseMessaging;
 import android.os.PowerManager;
@@ -86,6 +89,9 @@ public class MainActivity extends AppCompatActivity {
         }
         setContentView(R.layout.activity_main);
         try { FirebaseMessaging.getInstance().subscribeToTopic("all_users"); } catch (Throwable ignored) {}
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 101);
+        }
         prefs = getSharedPreferences("SpeechPlusPrefs", MODE_PRIVATE);
         installedEngines = TtsScanner.getInstalledEngines(this);
 

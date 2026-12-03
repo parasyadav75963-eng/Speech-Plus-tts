@@ -1,7 +1,9 @@
 package com.speechplus.tts;
 
 import android.content.SharedPreferences;
+import android.media.AudioDeviceInfo;
 import android.media.AudioFormat;
+import android.media.AudioManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.speech.tts.SynthesisCallback;
@@ -10,6 +12,7 @@ import android.speech.tts.TextToSpeech;
 import android.speech.tts.TextToSpeechService;
 import android.speech.tts.UtteranceProgressListener;
 import android.speech.tts.Voice;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.util.ArrayList;
@@ -27,21 +30,31 @@ import org.json.JSONObject;
 public class SpeechPlusTtsService extends TextToSpeechService {
 
     private SharedPreferences prefs;
+    private AudioManager audioManager;
     private final ConcurrentHashMap<String, TextToSpeech> enginePool = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, Boolean> engineReady = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, CountDownLatch> pendingLatches = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<String, CachedPcm> pcmCache = new ConcurrentHashMap<>();
     private final AtomicLong activeGen = new AtomicLong(0);
     private final Pattern DEVANAGARI = Pattern.compile("[\\u0900-\\u097F]");
+    private final Pattern REPEAT_CHARS = Pattern.compile("([.!?,\\-*_=~])\\1{2,}");
 
     private static class Chunk {
         final String text, lang;
         Chunk(String t, String l) { text = t; lang = l; }
     }
 
+    private static class CachedPcm {
+        final int sr;
+        final byte[] pcm;
+        CachedPcm(int sr, byte[] pcm) { this.sr = sr; this.pcm = pcm; }
+    }
+
     @Override
     public void onCreate() {
         super.onCreate();
         prefs = getSharedPreferences("SpeechPlusPrefs", MODE_PRIVATE);
+        audioManager = (AudioManager) getSystemService(AUDIO_SERVICE);
         String p1 = prefs.getString("primary_engine", "");
         String p2 = prefs.getString("secondary_engine", "");
         if (!p1.isEmpty()) getOrInitEngine(p1);
@@ -68,7 +81,7 @@ public class SpeechPlusTtsService extends TextToSpeechService {
             @Override public void onStop(String id, boolean inter) { releaseLatch(id); }
         });
         enginePool.put(key, tts);
-        try { initLatch.await(1800, TimeUnit.MILLISECONDS); } catch (InterruptedException ignored) {}
+        try { initLatch.await(1500, TimeUnit.MILLISECONDS); } catch (InterruptedException ignored) {}
         return tts;
     }
 
@@ -76,6 +89,21 @@ public class SpeechPlusTtsService extends TextToSpeechService {
         if (id == null) return;
         CountDownLatch l = pendingLatches.remove(id);
         if (l != null) l.countDown();
+    }
+
+    private boolean isHeadsetConnected() {
+        if (audioManager == null) return false;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            for (AudioDeviceInfo d : audioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS)) {
+                int t = d.getType();
+                if (t == AudioDeviceInfo.TYPE_WIRED_HEADSET || t == AudioDeviceInfo.TYPE_WIRED_HEADPHONES
+                        || t == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP || t == AudioDeviceInfo.TYPE_USB_HEADSET) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        return audioManager.isWiredHeadsetOn() || audioManager.isBluetoothA2dpOn();
     }
 
     @Override
@@ -92,18 +120,41 @@ public class SpeechPlusTtsService extends TextToSpeechService {
         }
 
         int mode = prefs.getInt("tts_mode", 2);
+        boolean headsetBoost = prefs.getBoolean("headset_boost", true) && isHeadsetConnected();
+        String cacheKey = (text.length() <= 24) ? (text + "|" + mode + "|" + request.getSpeechRate() + "|" + request.getPitch() + "|" + headsetBoost) : null;
+
+        if (cacheKey != null) {
+            CachedPcm hit = pcmCache.get(cacheKey);
+            if (hit != null && activeGen.get() == gen) {
+                callback.start(hit.sr, AudioFormat.ENCODING_PCM_16BIT, 1);
+                int off = 0;
+                while (off < hit.pcm.length && activeGen.get() == gen) {
+                    int n = Math.min(4096, hit.pcm.length - off);
+                    callback.audioAvailable(hit.pcm, off, n);
+                    off += n;
+                }
+                callback.done();
+                return;
+            }
+        }
+
         List<Chunk> chunks = buildChunks(text, mode);
         boolean warmupGuard = prefs.getBoolean("warmup_guard", true);
         boolean volBoost = prefs.getBoolean("volume_boost", false);
         int[] activeSr = new int[]{0};
+        ByteArrayOutputStream rec = (cacheKey != null) ? new ByteArrayOutputStream() : null;
 
         try {
             for (Chunk ch : chunks) {
                 if (activeGen.get() != gen) break;
-                synthesizeChunkToPcm(ch, request, callback, gen, volBoost, warmupGuard, activeSr);
+                synthesizeChunk(ch, request, callback, gen, volBoost, warmupGuard, headsetBoost, activeSr, rec);
             }
             if (activeSr[0] > 0 && warmupGuard && activeGen.get() == gen) {
-                writeSilence(callback, activeSr[0], 18);
+                writeSilence(callback, activeSr[0], 12);
+            }
+            if (rec != null && activeSr[0] > 0 && activeGen.get() == gen && rec.size() > 0 && rec.size() < 200000) {
+                if (pcmCache.size() > 40) pcmCache.clear();
+                pcmCache.put(cacheKey, new CachedPcm(activeSr[0], rec.toByteArray()));
             }
         } catch (Throwable t) {
             if (activeSr[0] == 0) callback.error();
@@ -115,6 +166,8 @@ public class SpeechPlusTtsService extends TextToSpeechService {
 
     private String preprocessText(String s) {
         if (s == null) return "";
+        s = REPEAT_CHARS.matcher(s).replaceAll("$1");
+
         int punct = prefs.getInt("punctuation_level", 1);
         if (punct == 0) {
             s = s.replaceAll("[\\p{Punct}।]", " ");
@@ -135,9 +188,7 @@ public class SpeechPlusTtsService extends TextToSpeechService {
         if (numFmt > 0) {
             Matcher m = Pattern.compile("\\d{2,}").matcher(s);
             StringBuffer sb = new StringBuffer();
-            while (m.find()) {
-                m.appendReplacement(sb, formatNumber(m.group(), numFmt));
-            }
+            while (m.find()) m.appendReplacement(sb, formatNumber(m.group(), numFmt));
             m.appendTail(sb);
             s = sb.toString();
         }
@@ -159,8 +210,9 @@ public class SpeechPlusTtsService extends TextToSpeechService {
 
     private List<Chunk> buildChunks(String text, int mode) {
         List<Chunk> list = new ArrayList<>();
-        if (mode == 0) { list.add(new Chunk(text, "en")); return list; }
-        if (mode == 1) { list.add(new Chunk(text, DEVANAGARI.matcher(text).find() ? "hi" : "en")); return list; }
+        String prefLatin = prefs.getString("pref_latin_lang", "en");
+        if (mode == 0) { list.add(new Chunk(text, prefLatin)); return list; }
+        if (mode == 1) { list.add(new Chunk(text, DEVANAGARI.matcher(text).find() ? "hi" : prefLatin)); return list; }
         int numLang = prefs.getInt("number_lang", 0);
         StringBuilder cur = new StringBuilder();
         String curLang = null;
@@ -168,9 +220,9 @@ public class SpeechPlusTtsService extends TextToSpeechService {
             char c = text.charAt(i);
             String cLang;
             if (c >= '\u0900' && c <= '\u097F') cLang = "hi";
-            else if (Character.isDigit(c)) cLang = (numLang == 1) ? "en" : (numLang == 2 ? "hi" : (curLang != null ? curLang : "en"));
-            else if (Character.isLetter(c)) cLang = "en";
-            else cLang = (curLang != null) ? curLang : "en";
+            else if (Character.isDigit(c)) cLang = (numLang == 1) ? prefLatin : (numLang == 2 ? "hi" : (curLang != null ? curLang : prefLatin));
+            else if (Character.isLetter(c)) cLang = prefLatin;
+            else cLang = (curLang != null) ? curLang : prefLatin;
 
             if (curLang != null && !cLang.equals(curLang) && cur.length() > 0) {
                 list.add(new Chunk(cur.toString().trim(), curLang));
@@ -179,12 +231,13 @@ public class SpeechPlusTtsService extends TextToSpeechService {
             curLang = cLang;
             cur.append(c);
         }
-        if (cur.length() > 0) list.add(new Chunk(cur.toString().trim(), curLang != null ? curLang : "en"));
+        if (cur.length() > 0) list.add(new Chunk(cur.toString().trim(), curLang != null ? curLang : prefLatin));
         return list;
     }
 
-    private void synthesizeChunkToPcm(Chunk ch, SynthesisRequest req, SynthesisCallback cb, long gen,
-                                      boolean volBoost, boolean warmupGuard, int[] activeSr) {
+    private void synthesizeChunk(Chunk ch, SynthesisRequest req, SynthesisCallback cb, long gen,
+                                 boolean volBoost, boolean warmupGuard, boolean headsetBoost,
+                                 int[] activeSr, ByteArrayOutputStream rec) {
         if (ch.text == null || ch.text.isEmpty() || activeGen.get() != gen) return;
 
         String pkg = "", variant = "Default Voice";
@@ -214,6 +267,8 @@ public class SpeechPlusTtsService extends TextToSpeechService {
             if (pkg.isEmpty()) pkg = prefs.getString("primary_engine", "");
         }
 
+        if (headsetBoost) rate *= 1.15f;
+
         TextToSpeech tts = getOrInitEngine(pkg);
         if (tts == null || !Boolean.TRUE.equals(engineReady.get(pkg))) return;
 
@@ -235,9 +290,9 @@ public class SpeechPlusTtsService extends TextToSpeechService {
 
         try {
             if (tts.synthesizeToFile(ch.text, new Bundle(), outFile, uttId) == TextToSpeech.SUCCESS) {
-                latch.await(10000, TimeUnit.MILLISECONDS);
+                latch.await(8000, TimeUnit.MILLISECONDS);
                 if (activeGen.get() == gen && outFile.exists() && outFile.length() > 44) {
-                    streamWavNative(outFile, cb, gen, vol * (volBoost ? 1.45f : 1.0f), warmupGuard, activeSr);
+                    streamWavClean(outFile, cb, gen, vol * (volBoost ? 1.35f : 1.0f), warmupGuard, activeSr, rec);
                 }
             }
         } catch (Exception ignored) {
@@ -247,7 +302,15 @@ public class SpeechPlusTtsService extends TextToSpeechService {
         }
     }
 
-    private void streamWavNative(File wav, SynthesisCallback cb, long gen, float gain, boolean warmupGuard, int[] activeSr) {
+    private short applySoftLimit(double sample, float gain) {
+        double v = (sample / 32768.0) * gain;
+        if (gain > 1.0f) v = Math.tanh(v);
+        int out = (int) Math.round(v * 32767.0);
+        return (short) Math.max(-32768, Math.min(32767, out));
+    }
+
+    private void streamWavClean(File wav, SynthesisCallback cb, long gen, float gain,
+                                boolean warmupGuard, int[] activeSr, ByteArrayOutputStream rec) {
         try (FileInputStream fis = new FileInputStream(wav)) {
             int len = (int) wav.length();
             byte[] data = new byte[len];
@@ -267,18 +330,23 @@ public class SpeechPlusTtsService extends TextToSpeechService {
             if (activeSr[0] == 0) {
                 activeSr[0] = srcSr;
                 cb.start(srcSr, AudioFormat.ENCODING_PCM_16BIT, 1);
-                if (warmupGuard) writeSilence(cb, srcSr, 10);
+                if (warmupGuard) writeSilence(cb, srcSr, 8);
             }
 
             int offset = 44;
-            for (int i = 12; i < Math.min(read - 8, 256); i++) {
+            int dataBytes = read - 44;
+            for (int i = 12; i < Math.min(read - 8, 512); i++) {
                 if (data[i] == 'd' && data[i+1] == 'a' && data[i+2] == 't' && data[i+3] == 'a') {
-                    offset = i + 8; break;
+                    int sz = (data[i+4] & 0xFF) | ((data[i+5] & 0xFF) << 8) | ((data[i+6] & 0xFF) << 16) | ((data[i+7] & 0xFF) << 24);
+                    offset = i + 8;
+                    if (sz > 0 && offset + sz <= read) dataBytes = sz;
+                    else dataBytes = read - offset;
+                    break;
                 }
             }
 
             int frameBytes = 2 * channels;
-            int srcSamples = (read - offset) / frameBytes;
+            int srcSamples = dataBytes / frameBytes;
             if (srcSamples <= 0) return;
 
             int targetSr = activeSr[0];
@@ -290,10 +358,14 @@ public class SpeechPlusTtsService extends TextToSpeechService {
                     if (activeGen.get() != gen) return;
                     int pos = offset + i * frameBytes;
                     short s = (short) ((data[pos] & 0xFF) | (data[pos + 1] << 8));
-                    int sc = (gain == 1.0f) ? s : Math.max(-32768, Math.min(32767, Math.round(s * gain)));
+                    short sc = (gain == 1.0f) ? s : applySoftLimit(s, gain);
                     outBuf[outIdx++] = (byte) (sc & 0xFF);
                     outBuf[outIdx++] = (byte) ((sc >> 8) & 0xFF);
-                    if (outIdx >= outBuf.length) { cb.audioAvailable(outBuf, 0, outIdx); outIdx = 0; }
+                    if (outIdx >= outBuf.length) {
+                        cb.audioAvailable(outBuf, 0, outIdx);
+                        if (rec != null) rec.write(outBuf, 0, outIdx);
+                        outIdx = 0;
+                    }
                 }
             } else {
                 int dstSamples = (int) ((long) srcSamples * targetSr / srcSr);
@@ -307,13 +379,20 @@ public class SpeechPlusTtsService extends TextToSpeechService {
                     int p0 = offset + idx0 * frameBytes, p1 = offset + idx1 * frameBytes;
                     short s0 = (short) ((data[p0] & 0xFF) | (data[p0 + 1] << 8));
                     short s1 = (short) ((data[p1] & 0xFF) | (data[p1 + 1] << 8));
-                    int sc = Math.max(-32768, Math.min(32767, (int) Math.round((s0 + (s1 - s0) * frac) * gain)));
+                    short sc = applySoftLimit(s0 + (s1 - s0) * frac, gain);
                     outBuf[outIdx++] = (byte) (sc & 0xFF);
                     outBuf[outIdx++] = (byte) ((sc >> 8) & 0xFF);
-                    if (outIdx >= outBuf.length) { cb.audioAvailable(outBuf, 0, outIdx); outIdx = 0; }
+                    if (outIdx >= outBuf.length) {
+                        cb.audioAvailable(outBuf, 0, outIdx);
+                        if (rec != null) rec.write(outBuf, 0, outIdx);
+                        outIdx = 0;
+                    }
                 }
             }
-            if (outIdx > 0 && activeGen.get() == gen) cb.audioAvailable(outBuf, 0, outIdx);
+            if (outIdx > 0 && activeGen.get() == gen) {
+                cb.audioAvailable(outBuf, 0, outIdx);
+                if (rec != null) rec.write(outBuf, 0, outIdx);
+            }
         } catch (Throwable ignored) {}
     }
 
@@ -338,6 +417,7 @@ public class SpeechPlusTtsService extends TextToSpeechService {
     @Override
     public void onDestroy() {
         onStop();
+        pcmCache.clear();
         for (TextToSpeech tts : enginePool.values()) { try { tts.shutdown(); } catch (Exception ignored) {} }
         enginePool.clear();
         engineReady.clear();
